@@ -35,7 +35,9 @@ from library import ROOT, load_library, load_yaml
 FILE_OPEN = re.compile(r"^[ \t]*```([^\n`]*[\w-]\.\w+[^\n`]*)\n", re.M)
 PATHLIKE = re.compile(r"^[\w./-]+\.\w+$")
 THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
-CODE_GRADERS = {"contract", "contains", "not_contains", "command"}
+CODE_GRADERS = {"contract", "contains", "not_contains", "command", "review_notes"}
+NOTES_CRITERION = ("The Review notes at the end are accurate: nothing is listed as checked or done that the "
+                   "answer does not actually show.")
 MAX_FIXTURE_CHARS = 40_000
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", "node_modules"}
 
@@ -128,7 +130,10 @@ def build_user_message(task: dict, files: dict[str, str]) -> str:
         note += "Each file block REPLACES the whole file, so always return the entire file, including every "
         note += "function and import you did not change. Never return only the changed part."
         if command:
-            note += f" Your files will be checked by running `{command['run']}` in a folder containing these files."
+            note = ("\n## You must return code\nThis task is checked by running tests on your files, so describing the "
+                    "change is not enough: include every file you changed as a ```file:<path> block (for example "
+                    "```file:app.py). " + note.split("\n", 2)[-1])
+            note += f" The check runs `{command['run']}` in a folder containing these files."
         parts.append(note)
     return "\n".join(parts)
 
@@ -225,7 +230,9 @@ def grade_rubric(g: dict, task: dict, answer: str, ctx: dict) -> dict:
         return {"pass": None, "score": None, "detail": "skipped (no --judge model)"}
     if ctx.get("judge_down"):
         return {"pass": None, "score": None, "grading_error": True, "detail": ctx["judge_down"]}
-    criteria = g.get("criteria") or []
+    criteria = list(g.get("criteria") or [])
+    if ctx.get("review_notes", True):
+        criteria.append(NOTES_CRITERION)
     numbered = "\n".join(f"{i}. {c}" for i, c in enumerate(criteria, 1))
     prompt = (
         f"## Task given to the agent\n{task['input'].strip()}\n\n"
@@ -307,11 +314,18 @@ def grade(record: dict, task: dict, ctx: dict) -> dict:
                 code_ok = False
             else:
                 rubric_ok = False
+    if ctx.get("review_notes", True):
+        ok = has_section(answer, "Review notes")
+        record["graders"].append({"type": "review_notes", "pass": ok,
+                                  "detail": "Review notes present" if ok else "no '## Review notes' section"})
+        code_ok = code_ok and ok
     graded = [r for r in record["graders"] if r["pass"] is not None]
     record["grading_errors"] = [r["detail"] for r in record["graders"] if r.get("grading_error")]
     record["passed"] = bool(graded) and code_ok and rubric_ok and not record["grading_errors"]
     record["incomplete"] = bool(record["grading_errors"]) and code_ok
     record["skipped"] = not graded and not record["grading_errors"]
+    record["code_only"] = any(r["type"] == "rubric" and r["pass"] is None and not r.get("grading_error")
+                              for r in record["graders"])
     return record
 
 
@@ -330,6 +344,8 @@ def main() -> int:
     p.add_argument("--no-think", action="store_true", help="ask Qwen3 models to skip their long thinking phase (much faster)")
     p.add_argument("--list-models", choices=["gemini"], help="list models available to your key")
     p.add_argument("--regrade", default="", help="re-mark saved answers in a results folder (no new answers)")
+    p.add_argument("--no-review-notes", action="store_true",
+                   help="do not require Review notes (for answers collected before agents wrote them)")
     args = p.parse_args()
 
     if args.list_models == "gemini":
@@ -356,6 +372,7 @@ def main() -> int:
 
     ctx = {"contracts": lib.contracts, "judge": args.judge, "allow_commands": args.allow_commands,
            "temperature": args.temperature, "sleep": args.sleep, "pass_mark": 0.8, "no_think": args.no_think,
+           "review_notes": not args.no_review_notes,
            "usage": {"calls": 0, "judge_calls": 0, "tokens": 0}}
     records: list[dict] = []
     total = sum(len([t for t in load_yaml(a.evals_path)["tasks"] if not task_ids or t["id"] in task_ids]) for a in agents)
@@ -427,7 +444,8 @@ def regrade(args) -> int:
         if args.judge and m.split("/")[-1].split(":")[0] == args.judge.split("/")[-1].split(":")[0]:
             print(f"warning: {m} is graded by the same model; use a different judge")
     ctx = {"contracts": lib.contracts, "judge": args.judge, "allow_commands": args.allow_commands,
-           "pass_mark": 0.8, "sleep": args.sleep, "usage": {"calls": 0, "judge_calls": 0, "tokens": 0}}
+           "pass_mark": 0.8, "sleep": args.sleep, "review_notes": not args.no_review_notes,
+           "usage": {"calls": 0, "judge_calls": 0, "tokens": 0}}
     tasks_cache: dict = {}
     for i, rec in enumerate(records, 1):
         agent = by_name.get(rec["agent"])
@@ -478,6 +496,7 @@ def summarise(records: list[dict], models: list[str]) -> dict:
         t["passed"] += int(r["passed"])
         # runs the examiner could not grade (and that passed every code check) do not count either way
         t["skipped"] += int(bool(r.get("skipped") or r.get("incomplete")))
+        t["code_only"] = t.get("code_only", False) or bool(r.get("code_only"))
         a["seconds"] += r.get("seconds", 0)
         a["tokens"] += r.get("tokens", 0)
     for agent in by.values():
@@ -490,6 +509,7 @@ def summarise(records: list[dict], models: list[str]) -> dict:
             runs = sum(eff.values())
             m["run_pass_rate"] = round(sum(v["passed"] for v in graded.values()) / runs, 2) if runs else None
             m["runs_total"] = sum(v["runs"] for v in m["tasks"].values())
+            m["code_only"] = any(v.get("code_only") for v in m["tasks"].values())
             m["runs_graded"] = runs
             n = m["runs_total"] or 1
             m["avg_seconds"] = round(m["seconds"] / n, 1)
@@ -505,6 +525,8 @@ def render_report(meta: dict, summary: dict, records: list[dict], models: list[s
           f"- **Calls:** {meta['usage']['calls']} answers, {meta['usage']['judge_calls']} judge calls, "
           f"{meta['usage']['tokens']:,} answer tokens",
           f"- **Library version:** commit `{meta.get('commit') or 'unknown'}`", "",
+          *(["> **Not a final score.** No examiner was used, so checklist items are not marked yet and results "
+             "reflect automatic checks only. Mark them with `--regrade` (see EVALS.md).", ""] if not meta["judge"] else []),
           "A task **passes** when most of its runs pass. A run passes when every automatic check passes and the "
           "examiner's checklist reaches the pass mark. **Reliable** = passed every run.", "",
           "## Leaderboard", "",
@@ -519,6 +541,8 @@ def render_report(meta: dict, summary: dict, records: list[dict], models: list[s
                 continue
             rate = f"{round(s['run_pass_rate'] * 100)}%" if s["run_pass_rate"] is not None else "-"
             cover = "" if s["runs_graded"] == s["runs_total"] else f" · ⚠️ only {s['runs_graded']}/{s['runs_total']} runs graded"
+            if s.get("code_only"):
+                cover += " · checklist not marked yet"
             cells.append(f"{s['tasks_passed']}/{s['tasks_total']} tasks · {rate} runs · {s['avg_seconds']}s{cover}")
         L.append(f"| {agent} | " + " | ".join(cells) + " |")
 

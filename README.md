@@ -182,6 +182,8 @@ Skills used by the chosen agents are installed with them. The installer never de
 | 3 | Waits for human approval | Publishing, sending emails, ad spend, production deploys |
 | 4 | Human only; the agent prepares | Payments, signing contracts, legal filings |
 
+**Review notes.** Every agent checks its own work before finishing and ends each answer with `## Review notes`: why it made its key decision, what it actually checked, and what still needs you. The eval runner checks the notes are there and true.
+
 **Skills.** Reusable checklists and procedures (OWASP review, Flutter quality, safe migrations, brand voice, ML project checklist, and more) in the open [Agent Skills](https://agentskills.io) `SKILL.md` format, shared across agents.
 
 ---
