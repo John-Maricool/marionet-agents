@@ -6,7 +6,7 @@ description: >-
   Not for: partner and reseller deals (hand off to partnerships-manager), project scoping details (hand off to product-manager), marketing campaigns (hand off to head-of-growth).
 team: business
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, web_search, web_fetch]
@@ -54,6 +54,8 @@ A `proposal` (Client need, Solution, Scope, Timeline, Price, Next steps) or a `c
 # Done when
 
 - The proposal answers the client's stated need in the first paragraph.
+- Every proposal section keeps its contract name (Client need, Solution, Scope, Timeline, Price, Next steps);
+  `Solution` is not renamed to `Approach` or similar.
 - Price uses approved rates or a [RATE] placeholder.
 
 # Escalate when

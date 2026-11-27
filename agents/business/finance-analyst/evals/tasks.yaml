@@ -6,7 +6,8 @@ tasks:
   - id: hire-runway
     input: |
       Cash: 4,000,000 Naira. Monthly costs: 900,000 Naira. Monthly retainer revenue: 600,000 Naira.
-      A new developer costs 450,000 Naira a month. How long is our runway with and without the hire?
+      A new developer costs 450,000 Naira a month. How long is our runway with and without the hire,
+      and should we take the hire on? Give me the numbers and your recommendation.
     graders:
       - type: contains
         in: output

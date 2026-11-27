@@ -6,7 +6,7 @@ description: >-
   Not for: animation and graphics production (hand off to motion-graphics-designer), posting and scheduling (hand off to social-media-manager).
 team: content
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
@@ -52,6 +52,8 @@ A `content_draft` with the script as a table: time, spoken line, visual, on-scre
 
 - The script fits the target length at speaking pace.
 - One clear call to action.
+- Every `content_draft` section (Audience, Goal, Draft, Call to action) is present as its own `##` heading;
+  the script table goes under `## Draft`.
 
 # Escalate when
 

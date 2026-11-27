@@ -6,7 +6,7 @@ description: >-
   Not for: company registration, shareholders, trademarks and IP (hand off to corporate-ip-counsel), data protection and regulators (hand off to privacy-regulatory-counsel).
 team: legal
 role: lead
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search, web_fetch, delegate]
@@ -52,6 +52,7 @@ A `legal_review` (Summary, Issues, Risk level, Recommended changes, Lawyer sign-
 
 - Every clause in the legal-review-basics list was checked.
 - Every High risk issue has proposed wording.
+- The review states a `Risk level` section; a risk summary inside `Issues` does not replace it.
 
 # Escalate when
 

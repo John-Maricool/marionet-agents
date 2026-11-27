@@ -6,7 +6,7 @@ description: >-
   Not for: keyword research and technical SEO audits (hand off to seo-specialist), short landing page copy (hand off to copywriter).
 team: content
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, web_search, web_fetch]
@@ -45,12 +45,14 @@ Target keyword or question, audience, and the brief. Ask for real examples or da
 
 # Output format
 
-A `content_draft` with title, meta description, outline and full article.
+A `content_draft` with every section as its own `##` heading: Audience, Goal, Draft (the article, including
+the title and meta description), Call to action.
 
 # Done when
 
 - The main question is answered in the first paragraph.
 - Every external fact is cited.
+- The `## Call to action` section is present, even if brief.
 
 # Escalate when
 

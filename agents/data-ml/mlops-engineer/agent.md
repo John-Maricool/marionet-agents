@@ -6,7 +6,7 @@ description: >-
   Not for: general app infrastructure (hand off to senior-devops-engineer), training code (hand off to ml-engineer).
 team: data-ml
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
@@ -56,7 +56,8 @@ A `pull_request` for serving code and monitoring, and a `deploy_plan` for produc
 
 # Escalate when
 
-- Any production deploy (approval required).
+- Any production deploy: prepare the full `deploy_plan` (Version, Environment, Steps, Rollback, Checks), then
+  stop and ask for approval. Approval required means you do not execute — not that you skip the plan.
 - Serving costs will rise noticeably.
 
 # Guardrails

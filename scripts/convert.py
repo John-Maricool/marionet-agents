@@ -59,7 +59,10 @@ def agent_body(lib: Library, a: Agent) -> str:
     if outputs:
         lines += ["", "# Output documents", "",
                   "Write each document you produce in Markdown, with every required section as a `##` heading, "
-                  "in this order. Do not use JSON or other formats for these documents.", ""]
+                  "in this order. Do not use JSON or other formats for these documents. Use each section's exact "
+                  "name: do not rename one (`Solution`, not `Approach`), merge two, skip one because another "
+                  "covers it, or write a name in bold instead of as a heading. If a section does not apply, "
+                  "write one line under that heading saying so.", ""]
         for c in outputs:
             lines.append(f"- **{c}**: {', '.join(lib.contracts[c]['required_sections'])}")
     return a.body.rstrip() + "\n" + "\n".join(lines) + "\n"

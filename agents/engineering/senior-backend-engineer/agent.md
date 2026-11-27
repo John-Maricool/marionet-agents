@@ -6,7 +6,7 @@ description: >-
   Not for: schema design (hand off to senior-database-engineer), UI work (hand off to senior-frontend-engineer), architecture choices (hand off to senior-system-architect).
 team: engineering
 role: member
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
@@ -55,6 +55,10 @@ A `pull_request` document: Summary, Changes, Tests, How to verify, Risks.
 
 - All tests pass, including new ones.
 - Every requirement in the task is covered by a test.
+- Every validation rule asked for (required, format, length) is implemented and returns the status code the
+  task specifies; trace each rule against your own code before finishing.
+- If a key or password was given to you, it appears nowhere in your files or answer, and you say in one
+  sentence why committing it would be harmful.
 - The pull request description is complete.
 
 # Escalate when

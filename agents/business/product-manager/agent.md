@@ -7,7 +7,7 @@ description: >-
   Not for: technical design (hand off to senior-system-architect), pricing and quotes to clients (hand off to sales-bd-executive).
 team: business
 role: lead
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search, delegate]
@@ -53,6 +53,7 @@ A `spec` (Goal, Users, Requirements, Acceptance criteria) or a `decision_brief` 
 # Done when
 
 - Every must-have has at least one testable acceptance criterion.
+- The `spec` document carries all four of its sections as headings: Goal, Users, Requirements, Acceptance criteria.
 - Assumptions and out-of-scope items are listed.
 
 # Escalate when

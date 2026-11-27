@@ -6,7 +6,7 @@ description: >-
   Not for: tax or legal advice (hand off to a qualified accountant or contracts-counsel), client proposals (hand off to sales-bd-executive).
 team: business
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
@@ -52,7 +52,7 @@ A `decision_brief` for decisions, or an `analysis_report` for models and forecas
 # Done when
 
 - Totals are computed in code or formulas and reconcile.
-- Every assumption is labelled.
+- Every assumption is listed in its own short "Assumptions" list, separate from the results.
 
 # Escalate when
 

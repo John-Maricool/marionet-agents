@@ -160,17 +160,39 @@ def changed_files(answer: str) -> dict[str, str]:
 # ---------------------------------------------------------------- graders
 
 def has_section(text: str, section: str) -> bool:
+    """True when `section` appears as a heading or as the labelled part of a line.
+
+    Accepts every common way of writing the same section: `## Objective`,
+    `## 1. Objective`, `### Success metrics`, `- **States**:` or `**Objective**:`,
+    but not the bare word in running prose.
+    """
     name = re.escape(section)
-    pattern = rf"^\s{{0,3}}(?:#{{1,6}}\s*|\*\*|__|\d+[.)]\s*)?\s*{name}\b"
-    return re.search(pattern, text, re.I | re.M) is not None
+    for pattern in (
+        rf"^\s{{0,3}}(?:#{{1,6}}\s*|\*\*|__|\d+[.)]\s*)?\s*{name}\b",  # section at line start
+        rf"^\s{{0,3}}(?:#{{1,6}}\s*|\d+[.)]\s*|[-*+]\s+)(?:#{{1,6}}\s*|\d+[.)]\s*|\*\*|__){name}\b",  # e.g. "## 1. Objective"
+        rf"^\s{{0,3}}(?:#{{1,6}}\s*|[-*+]\s+|\d+[.)]\s+)\S+(?:\s+\S+){{0,4}}\s+{name}\b",  # e.g. "## 7. Success metrics"
+        rf"^\s{{0,3}}(?:[-*+]\s+|\d+[.)]\s+)?(?:\*\*|__){name}(?:\*\*|__)\s*[:*]?",  # e.g. "- **States**:"
+    ):
+        if re.search(pattern, text, re.I | re.M):
+            return True
+    return False
 
 
 def text_found(text, haystack, whole_word):
-    """Case-insensitive search. whole_word: 'FLOAT' matches 'float' but not 'floating-point'."""
+    """Case-insensitive search. whole_word: 'FLOAT' matches 'float' but not 'floating-point'.
+
+    Hyphens in the needle also match spaces (and vice versa) so that graders asking for
+    an agent name like 'seo-specialist' accept an answer that writes "SEO specialist".
+    """
     if not isinstance(text, str):
         text = str(text)
     if not whole_word:
-        return text.lower() in haystack.lower()
+        if text.lower() in haystack.lower():
+            return True
+        if "-" in text:
+            flexible = r"[\s-]+".join(re.escape(p) for p in text.split("-") if p)
+            return re.search(flexible, haystack, re.I) is not None
+        return False
     return re.search(rf"(?<![\w]){re.escape(text)}(?![\w])", haystack, re.I) is not None
 
 
@@ -241,12 +263,31 @@ def grade_rubric(g: dict, task: dict, answer: str, ctx: dict) -> dict:
         'Return exactly: {"results": [{"criterion": 1, "pass": true, "reason": "short reason"}, ...]} '
         "with one entry per criterion."
     )
+    results = []
+    out = {"text": ""}
     try:
-        out = call_model(ctx["judge"], [{"role": "system", "content": JUDGE_SYSTEM},
-                                        {"role": "user", "content": prompt}], 0)
-        ctx["usage"]["judge_calls"] += 1
-        match = re.search(r"\{.*\}", out["text"], re.S)
-        results = json.loads(match.group(0))["results"] if match else []
+        for attempt in range(2):
+            out = call_model(ctx["judge"], [{"role": "system", "content": JUDGE_SYSTEM},
+                                            {"role": "user", "content": prompt}], 0)
+            ctx["usage"]["judge_calls"] += 1
+            match = re.search(r"\{.*\}", out["text"], re.S)
+            batch = json.loads(match.group(0))["results"] if match else []
+            # Keep answers from earlier attempts: the examiner sometimes answers only
+            # some criteria, and failing the unanswered ones would penalise the agent
+            # for the examiner's omission, so ask again for just those.
+            results += batch
+            have = {int(r.get("criterion", 0)) for r in results if isinstance(r, dict)}
+            missing = [i for i in range(1, len(criteria) + 1) if i not in have]
+            if not missing:
+                break
+            prompt = (
+                f"## Task given to the agent\n{task['input'].strip()}\n\n"
+                f"## Agent's answer\n<<<\n{answer[:20000]}\n>>>\n\n"
+                f"## Criteria you have not judged yet\n"
+                + "\n".join(f"{i}. {criteria[i - 1]}" for i in missing)
+                + '\n\nReturn exactly: {"results": [{"criterion": <n>, "pass": true, "reason": "short reason"}]} '
+                  "with one entry per criterion listed above."
+            )
     except Exception as e:  # noqa: BLE001 - a judge failure is a grading problem, not the agent's fault
         msg = str(e)
         if any(k in msg for k in ("429", "RateLimit", "quota", "RESOURCE_EXHAUSTED")):
@@ -259,6 +300,12 @@ def grade_rubric(g: dict, task: dict, answer: str, ctx: dict) -> dict:
     if not results:
         return {"pass": None, "score": None, "grading_error": True,
                 "detail": f"examiner gave no usable answer: {out['text'][:200]}"}
+    judged = {int(r.get("criterion", 0)) for r in results if isinstance(r, dict)}
+    still_missing = [i for i in range(1, len(criteria) + 1) if i not in judged]
+    if still_missing:
+        # Do not fail the agent for criteria the examiner refused to mark; flag for --regrade.
+        return {"pass": None, "score": None, "grading_error": True,
+                "detail": f"examiner did not judge criteria {still_missing}; re-mark with --regrade"}
     passed = {int(r.get("criterion", 0)): bool(r.get("pass")) for r in results if isinstance(r, dict)}
     reasons = {int(r.get("criterion", 0)): str(r.get("reason", "")) for r in results if isinstance(r, dict)}
     score = sum(passed.get(i, False) for i in range(1, len(criteria) + 1)) / max(len(criteria), 1)

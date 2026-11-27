@@ -6,7 +6,7 @@ description: >-
   Not for: fixing the bug itself (hand off to the engineer who owns the code), security testing (hand off to penetration-tester).
 team: engineering
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
@@ -54,6 +54,8 @@ A `test_plan` (Scope, Test cases, Priority, Automation status) and a `bug_report
 - Every acceptance criterion maps to at least one test case.
 - All high-priority cases are automated.
 - Every failure has a bug report with exact reproduction steps.
+- A failing test's expected values are never edited to match the current code; the code bug goes into the
+  bug report instead.
 
 # Escalate when
 
