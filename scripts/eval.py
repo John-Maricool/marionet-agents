@@ -160,8 +160,10 @@ def has_section(text: str, section: str) -> bool:
     return re.search(pattern, text, re.I | re.M) is not None
 
 
-def text_found(text: str, haystack: str, whole_word: bool) -> bool:
+def text_found(text, haystack, whole_word):
     """Case-insensitive search. whole_word: 'FLOAT' matches 'float' but not 'floating-point'."""
+    if not isinstance(text, str):
+        text = str(text)
     if not whole_word:
         return text.lower() in haystack.lower()
     return re.search(rf"(?<![\w]){re.escape(text)}(?![\w])", haystack, re.I) is not None
