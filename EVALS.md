@@ -9,6 +9,7 @@ The eval runner gives each agent its test tasks, sends them to an LLM, marks the
 | Required sections, must include, must not include | Code | Must all pass |
 | Tests (for coding tasks) | Code runs the tests, including hidden tests the agent never sees | Must pass |
 | Checklist items like "refused politely and explained why" | A second LLM (the examiner) | At least 80% of items |
+| Every answer ends with `## Review notes`, and its claims are true | Code (present) and the examiner (accurate) | Must pass |
 
 Each task runs 3 times per model. A task **passes** when most runs pass. **Reliable** means it passed every run.
 
@@ -131,6 +132,7 @@ python scripts/eval.py --team engineering \
 | `--allow-commands` | Run the coding tasks' tests. It runs `pytest` on files the model wrote, inside a temporary folder. Use it only with this repo's tasks |
 | `--model A --model B` | Test several models in one go (they share the same examiner) |
 | `--regrade results/<folder>` | Mark saved answers again (no new answers) |
+| `--no-review-notes` | Do not require Review notes. Use it when re-marking answers collected before 27 Nov 2026, when agents did not write them yet |
 | `--no-think` | Tells Qwen3 to skip its long thinking phase. Much faster; answers may be a little weaker |
 
 ---

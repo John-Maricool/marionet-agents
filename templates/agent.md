@@ -38,6 +38,9 @@ What the agent needs before it starts, and what to do if it is missing.
 2. ...
 3. Check the output against the task goal and the output contract before finishing.
 
+<!-- Shared rules (guardrails first, scope, secrets, approval, self-check, Review notes) are added to every agent
+     automatically by scripts/convert.py. Do not repeat them here. -->
+
 # Output format
 
 The exact document(s) produced, with required sections. Match the contract in `contracts/`.

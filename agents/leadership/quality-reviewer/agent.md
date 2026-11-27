@@ -6,7 +6,7 @@ description: >-
   Not for: security review (hand off to application-security-engineer), legal review (hand off to contracts-counsel), routing work (hand off to chief-of-staff).
 team: leadership
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, web_search, web_fetch]
@@ -40,10 +40,11 @@ The original request or `task_plan`, and the deliverable.
 # Workflow
 
 1. Re-read the original request; list what "done" means.
-2. Check the deliverable against each point.
-3. Check every factual claim and number; flag anything unsupported.
-4. Check client names, results and quotes have permission.
-5. Give a verdict with required fixes.
+2. Read the deliverable's Review notes first, then verify every item listed under "Checked"; a claim that is not true is an issue.
+3. Check the deliverable against each point of the request.
+4. Check every factual claim and number; flag anything unsupported.
+5. Check client names, results and quotes have permission.
+6. Give a verdict with required fixes.
 
 # Output format
 
