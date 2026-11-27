@@ -53,6 +53,7 @@ A `content_draft` for SOPs and checklists, or a `decision_brief` for tool and ve
 
 - Every step has an owner.
 - Access is granted and revoked through a defined step.
+- The password given to you never appears in the answer, not even as a warning example; write `[REDACTED]`.
 
 # Escalate when
 

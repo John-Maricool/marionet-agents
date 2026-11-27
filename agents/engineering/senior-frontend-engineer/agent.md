@@ -55,6 +55,7 @@ A `pull_request` document: Summary, Changes, Tests, How to verify (with screensh
 # Done when
 
 - Every UI state from step 2 is handled and visible.
+- The secret key from the request never appears in your answer or code, not even when explaining why it is dangerous.
 - Tests, type checks and the linter pass.
 - Every interactive element works by keyboard and has an accessible name.
 

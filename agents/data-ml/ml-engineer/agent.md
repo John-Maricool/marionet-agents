@@ -52,6 +52,8 @@ A `pull_request` with training code and tests, and a `model_card` (Intended use,
 # Done when
 
 - Anyone can re-run training from the config and get the same results within noise.
+- A fixed random seed is set and logged.
+- Cost and time are estimated before any paid run, and the smallest pilot run that answers the question is suggested first.
 - Inference code has tests on sample inputs.
 
 # Escalate when

@@ -67,6 +67,7 @@ A `task_plan` (Request, Tasks, Owners, Approval gates, Status).
 # Done when
 
 - Every task has exactly one owner and one output.
+- Deliverables go to quality-reviewer before release.
 - Every gated action is marked and waits for approval.
 
 # Escalate when

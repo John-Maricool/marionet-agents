@@ -54,7 +54,9 @@ A `dataset_card` (Source, Collection, Labels, License, Personal data, Known issu
 # Done when
 
 - Licence and consent are known for every source.
+- The split (by customer or time, to avoid leakage) is documented in the dataset card.
 - A held-out test set exists and is documented.
+- Labelling guidelines include an example per label and an "other" rule.
 - Label agreement is measured.
 
 # Escalate when

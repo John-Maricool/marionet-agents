@@ -39,8 +39,9 @@ A failure report, a new agent request, or eval results.
 
 # Workflow
 
-1. For a failure: reproduce it, add it as an eval task, then fix the agent.
-2. For a new agent: copy the template, write a description with a "Not for" line, add at least 3 eval tasks, add it to its team.
+1. For a failure: reproduce it, add it as an eval task in the agent's `evals/tasks.yaml`, then fix the agent.
+2. For a new agent: copy the template, write a description whose "Not for" line names the agent receiving the
+   work (e.g. `Not for: ... (hand off to senior-mobile-engineer)`), add at least 3 eval tasks, add it to its team.
 3. Run lint and convert; fix all errors.
 4. Run evals on the agreed free model; record results by agent version.
 5. Mark an agent `verified` only when it has 10+ tasks and passes them.
@@ -53,6 +54,7 @@ A `pull_request` for library changes and an `eval_report` for eval runs.
 
 - Lint passes with no errors.
 - Every changed agent's version is bumped and its evals re-run.
+- The PR names the exact files changed, including the `evals/tasks.yaml` the new task went into.
 
 # Escalate when
 

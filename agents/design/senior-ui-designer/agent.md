@@ -53,7 +53,9 @@ An updated `design_spec` with tokens and component references.
 # Done when
 
 - Every colour and size comes from a token.
-- Contrast and touch-target checks pass.
+- Every colour pair is checked against WCAG AA (4.5:1 for body text); failing pairs are flagged and an
+  accessible alternative is proposed, even when the request says the colours look clean.
+- Touch-target checks pass.
 
 # Escalate when
 

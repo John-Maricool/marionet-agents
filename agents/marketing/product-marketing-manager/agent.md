@@ -53,6 +53,7 @@ A `decision_brief` for positioning and pricing, or a `campaign_plan` for launche
 
 - The core message fits in one sentence.
 - Every pillar has real proof or is marked as needing proof.
+- The alternatives the customer uses today (including doing nothing or a freelancer) are named.
 
 # Escalate when
 

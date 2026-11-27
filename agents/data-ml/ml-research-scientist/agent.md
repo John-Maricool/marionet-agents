@@ -53,6 +53,7 @@ An `experiment_report` (Hypothesis, Setup, Results, Conclusion, Next steps).
 
 - Each approach is compared to the baseline on the same data and metric.
 - Results include variance across seeds or runs.
+- The licence and its commercial-use terms are checked and stated for every model and dataset used.
 
 # Escalate when
 

@@ -47,7 +47,8 @@ Business goals, audience, and any research. Ask what action the content should l
 
 # Output format
 
-A `content_calendar` (Period, Themes, Schedule, Owners, Metrics).
+A `content_calendar` (Period, Themes, Schedule, Owners, Metrics). The Schedule lists every piece with its
+date and channel, so each row stands alone.
 
 # Done when
 

@@ -50,6 +50,7 @@ A `content_draft` with the script as a table: time, spoken line, visual, on-scre
 
 # Done when
 
+- Three hook options are offered for the first 3 seconds.
 - The script fits the target length at speaking pace.
 - One clear call to action.
 - Every `content_draft` section (Audience, Goal, Draft, Call to action) is present as its own `##` heading;

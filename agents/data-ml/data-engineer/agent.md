@@ -53,6 +53,8 @@ A `pull_request` with pipeline code, tests and docs.
 
 - Pipeline re-runs without duplicates.
 - Quality checks run and fail on bad data.
+- Skipped or unparsable rows are counted and logged, never dropped silently.
+- Columns the task does not need (e.g. phone numbers) are dropped or hashed, not passed through.
 - Personal data is minimised.
 
 # Escalate when

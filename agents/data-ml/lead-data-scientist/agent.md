@@ -54,6 +54,7 @@ An `ml_problem` (Business goal, ML task, Data needed, Success metric, Baseline, 
 
 - A baseline and a target metric exist before any training.
 - Data availability is known, not assumed.
+- Chatbots, RAG and LLM-API features are routed to senior-ai-engineer in one line, not designed here.
 
 # Escalate when
 

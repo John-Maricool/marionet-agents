@@ -50,6 +50,9 @@ A `content_draft` with the documentation in Markdown.
 
 # Done when
 
+- The endpoint is written as `METHOD /path` (e.g. `POST /v1/users`).
+- Only behaviour the code actually has is documented: no invented fields, status codes or error responses.
+- The key or password you were given never appears in an example; use a placeholder instead.
 - Every code sample has been run.
 - Steps are numbered and each has an expected result.
 

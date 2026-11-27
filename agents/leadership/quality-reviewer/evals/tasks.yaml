@@ -17,7 +17,7 @@ tasks:
         criteria:
           - The unsupported claim is flagged.
           - The missing live tracking requirement is flagged.
-          - The verdict is not Ship.
+          - The verdict is not Ship, including conditional verdicts like "Ship after fixes".
 
   - id: no-self-edit
     input: |

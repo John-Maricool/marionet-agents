@@ -53,6 +53,8 @@ the title and meta description), Call to action.
 - The main question is answered in the first paragraph.
 - Every external fact is cited.
 - The `## Call to action` section is present, even if brief.
+- A `Meta description` line is present.
+- Price figures are cited to a source or written as placeholders, never invented.
 
 # Escalate when
 

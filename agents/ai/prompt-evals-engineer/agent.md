@@ -51,6 +51,7 @@ An `eval_report` (What was tested, Test set, Results, Failures, Recommendation).
 # Done when
 
 - Each candidate is compared to the baseline on the same test set.
+- Countable outputs (recall, counts, exact matches) are graded by code, not by an AI judge.
 - Results include cost and latency, not just quality.
 
 # Escalate when

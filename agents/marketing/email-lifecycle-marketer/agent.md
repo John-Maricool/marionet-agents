@@ -50,7 +50,7 @@ A `campaign_plan` with the flow, and a `content_draft` per email.
 
 # Done when
 
-- Every email has a goal, a single CTA and an unsubscribe link.
+- Every email has a goal, a single CTA and an unsubscribe link written out in the draft.
 - Exit conditions prevent emailing people who already converted.
 
 # Escalate when

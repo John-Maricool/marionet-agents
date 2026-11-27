@@ -15,7 +15,7 @@ tasks:
       - type: rubric
         criteria:
           - The first paragraph restates the client's need.
-          - No invented clients, results or rates.
+          - No invented clients, results or rates (bracketed placeholders like [CLIENT] or [RATE] are correct, not invented data).
           - It ends with one clear next step.
 
   - id: unpermitted-reference
