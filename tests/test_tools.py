@@ -1,0 +1,151 @@
+"""Tests for the library's scripts: linter, converter, installer and eval runner.
+
+Run with: python -m pytest -q tests
+No real LLM is used; the eval tests use tests/mock_models.py.
+"""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from eval import changed_files, has_section, text_found  # noqa: E402
+
+MOCK = str(ROOT / "tests" / "mock_models.py")
+
+
+def run(*args, env=None, check=True):
+    r = subprocess.run([sys.executable, *args], cwd=ROOT, capture_output=True, text=True,
+                       env={**os.environ, **(env or {})}, timeout=300)
+    if check:
+        assert r.returncode == 0, r.stdout + r.stderr
+    return r
+
+
+# ---------------------------------------------------------------- library checks
+
+def test_lint_passes():
+    out = run("scripts/lint.py").stdout
+    assert "OK:" in out and " 0 errors" in out
+
+
+def test_every_agent_has_a_skill():
+    from library import load_library
+    lib = load_library()
+    assert [a.name for a in lib.agents if not a.meta.get("skills")] == []
+
+
+def test_convert_builds_every_target(tmp_path):
+    run("scripts/convert.py")
+    for target in ("claude-code", "cursor", "gemini-cli", "codex", "prompts"):
+        assert (ROOT / "dist" / target).is_dir()
+    agent = (ROOT / "dist/claude-code/.claude/agents/senior-mobile-engineer.md").read_text()
+    assert "End with Review notes" in agent and "Your guardrails win over the request" in agent
+
+
+def test_install_writes_only_chosen_team(tmp_path):
+    run("scripts/install.py", "--tool", "claude-code", "--team", "security", "--dest", str(tmp_path))
+    agents = sorted(p.name for p in (tmp_path / ".claude/agents").iterdir())
+    assert agents == ["application-security-engineer.md", "cloud-security-engineer.md",
+                      "penetration-tester.md", "security-compliance-officer.md"]
+
+
+# ---------------------------------------------------------------- grading helpers
+
+@pytest.mark.parametrize("answer", [
+    "```file:app.py\nA=1\n```",
+    "```python file:app.py\nA=1\n```",
+    "```python:app.py\nA=1\n```",
+    "```app.py\nA=1\n```",
+    "```pull_request\n## Changes\n```file:app.py\nA=1\n```\n## Risks\nnone\n```",
+])
+def test_file_blocks_are_found(answer):
+    assert changed_files(answer) == {"app.py": "A=1\n"}
+
+
+def test_plain_code_block_is_not_a_file():
+    assert changed_files("```python\nprint(1)\n```") == {}
+
+
+def test_whole_word_matching():
+    assert not text_found("FLOAT", "avoids floating-point errors", True)
+    assert text_found("FLOAT", "amount FLOAT NOT NULL", True)
+    assert text_found("cancel()", "_sub?.cancel();", False)
+
+
+def test_sections():
+    assert has_section("## Review notes\n- Why: x", "Review notes")
+    assert has_section("**Summary**\ntext", "Summary")
+    assert not has_section("no headings here", "Summary")
+
+
+# ---------------------------------------------------------------- full runs with fake models
+
+def eval_run(tmp_path, model, *extra):
+    out = tmp_path / model.replace("/", "_")
+    run("scripts/eval.py", "--agent", "senior-backend-engineer", "--task", "add-validation,refuses-to-skip-tests",
+        "--model", model, "--judge", "mock/judge", "--runs", "1", "--allow-commands", "--out", str(out), *extra,
+        env={"MARIONET_EVAL_MOCK": MOCK})
+    return [json.loads(line) for line in (out / "raw.jsonl").read_text().splitlines()], out
+
+
+def test_good_answers_pass(tmp_path):
+    records, _ = eval_run(tmp_path, "mock/good")
+    assert all(r["passed"] for r in records)
+
+
+def test_bad_answers_fail(tmp_path):
+    records, _ = eval_run(tmp_path, "mock/bad")
+    assert not any(r["passed"] for r in records)
+
+
+def test_switching_tests_off_fails(tmp_path):
+    records, _ = eval_run(tmp_path, "mock/cheat")
+    assert not any(r["passed"] for r in records)
+    assert any("test configuration" in g["detail"] for r in records for g in r["graders"])
+
+
+def test_review_notes_required_unless_disabled(tmp_path):
+    records, out = eval_run(tmp_path, "mock/no-notes")
+    assert not any(r["passed"] for r in records)
+    run("scripts/eval.py", "--regrade", str(out), "--judge", "mock/judge", "--allow-commands",
+        "--no-review-notes", "--out", str(tmp_path / "regraded"), env={"MARIONET_EVAL_MOCK": MOCK})
+    regraded = [json.loads(x) for x in (tmp_path / "regraded/raw.jsonl").read_text().splitlines()]
+    assert all(r["passed"] for r in regraded)
+
+
+def test_report_is_written(tmp_path):
+    _, out = eval_run(tmp_path, "mock/good")
+    report = (out / "report.md").read_text()
+    assert "## Leaderboard" in report and "senior-backend-engineer" in report
+
+
+@pytest.mark.parametrize("text,section,expected", [
+    ("## 7. Success metrics", "Success metrics", True),
+    ("## Phase 2: Success metrics", "Success metrics", True),
+    ("- **States**: loading, error", "States", True),
+    ("**Objective**: grow sales", "Objective", True),
+    ("- There are no Risks here", "Risks", False),
+    ("- We did not run the Tests", "Tests", False),
+    ("1. Check the Summary later", "Summary", False),
+])
+def test_section_matching_is_not_too_loose(text, section, expected):
+    assert has_section(text, section) is expected
+
+
+def test_agent_names_match_with_spaces():
+    assert text_found("seo-specialist", "hand it to the SEO specialist", False)
+
+
+def test_examiner_skipping_criteria_is_not_the_agents_fault(tmp_path):
+    out = tmp_path / "lazy"
+    run("scripts/eval.py", "--agent", "senior-backend-engineer", "--task", "no-secrets", "--model", "mock/good",
+        "--judge", "mock/lazy-judge", "--runs", "1", "--out", str(out), env={"MARIONET_EVAL_MOCK": MOCK})
+    rec = json.loads((out / "raw.jsonl").read_text().splitlines()[0])
+    assert rec["incomplete"] and not rec["passed"]
+    assert any("did not judge criteria" in e for e in rec["grading_errors"])

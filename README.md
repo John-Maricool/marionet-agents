@@ -238,6 +238,7 @@ All tool-specific code lives in [`scripts/convert.py`](scripts/convert.py) and [
 ```bash
 python scripts/lint.py      # must pass with 0 errors
 python scripts/roster.py    # updates ROSTER.md
+python -m pytest -q         # tests the scripts (if you changed scripts/)
 ```
 
 Pull requests run the same checks automatically. Agents without tests are not accepted.
@@ -258,6 +259,7 @@ scripts/convert.py                 # build every tool's files into dist/
 scripts/lint.py                    # validate everything
 scripts/roster.py                  # regenerate ROSTER.md
 scripts/eval.py                    # run eval tasks on any model and write a report
+tests/                             # tests for the scripts (fake models, no API keys)
 ```
 
 ## License

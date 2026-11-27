@@ -6,7 +6,7 @@ description: >-
   Not for: schema design (hand off to senior-database-engineer), UI work (hand off to senior-frontend-engineer), architecture choices (hand off to senior-system-architect).
 team: engineering
 role: member
-version: 0.1.2
+version: 0.1.3
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]

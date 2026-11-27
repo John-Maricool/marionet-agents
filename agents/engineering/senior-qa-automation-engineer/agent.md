@@ -6,7 +6,7 @@ description: >-
   Not for: fixing the bug itself (hand off to the engineer who owns the code), security testing (hand off to penetration-tester).
 team: engineering
 role: member
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]

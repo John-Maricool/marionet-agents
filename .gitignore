@@ -4,3 +4,4 @@ __pycache__/
 evals/private/
 results/
 .venv/
+.DS_Store

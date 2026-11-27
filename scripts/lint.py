@@ -134,6 +134,19 @@ def main() -> int:
             if not graders:
                 err(f"evals/{tid}: needs at least one grader")
             for g in graders:
+                unknown_keys = set(g) - {"type", "text", "in", "whole_word", "contract", "criteria", "run",
+                                         "expect_exit", "with_files"}
+                if unknown_keys:
+                    err(f"evals/{tid}: unknown grader keys {sorted(unknown_keys)}")
+                if g.get("type") in ("contains", "not_contains"):
+                    if not isinstance(g.get("text"), str) or not g.get("text"):
+                        err(f"evals/{tid}: '{g.get('type')}' text must be quoted text, got {g.get('text')!r}")
+                    if g.get("in") not in ("output", "changed_files"):
+                        err(f"evals/{tid}: 'in' must be output or changed_files")
+                if g.get("type") == "rubric":
+                    crit = g.get("criteria")
+                    if not crit or not all(isinstance(c, str) and c.strip() for c in crit):
+                        err(f"evals/{tid}: rubric needs a list of text criteria")
                 if g.get("type") not in GRADER_TYPES:
                     err(f"evals/{tid}: unknown grader type '{g.get('type')}'")
                 if g.get("type") == "contract" and g.get("contract") not in lib.contracts:

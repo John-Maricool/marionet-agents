@@ -6,7 +6,7 @@ description: >-
   Not for: cloud and access setup (hand off to cloud-security-engineer), attacking a live system (hand off to penetration-tester), audits and policies (hand off to security-compliance-officer).
 team: security
 role: lead
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: strong
 capabilities: [read_files, web_search, web_fetch, delegate]

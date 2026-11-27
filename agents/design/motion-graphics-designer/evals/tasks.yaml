@@ -10,7 +10,7 @@ tasks:
         contract: brand_asset
       - type: contains
         in: output
-        text: 1080
+        text: "1080"
       - type: rubric
         criteria:
           - One idea per slide with short, large text.

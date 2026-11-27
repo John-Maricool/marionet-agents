@@ -20,7 +20,6 @@ import argparse
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -170,7 +169,7 @@ def has_section(text: str, section: str) -> bool:
     for pattern in (
         rf"^\s{{0,3}}(?:#{{1,6}}\s*|\*\*|__|\d+[.)]\s*)?\s*{name}\b",  # section at line start
         rf"^\s{{0,3}}(?:#{{1,6}}\s*|\d+[.)]\s*|[-*+]\s+)(?:#{{1,6}}\s*|\d+[.)]\s*|\*\*|__){name}\b",  # e.g. "## 1. Objective"
-        rf"^\s{{0,3}}(?:#{{1,6}}\s*|[-*+]\s+|\d+[.)]\s+)\S+(?:\s+\S+){{0,4}}\s+{name}\b",  # e.g. "## 7. Success metrics"
+        rf"^\s{{0,3}}#{{1,6}}\s*\S+(?:\s+\S+){{0,4}}\s+{name}\b",  # headings only, e.g. "## Phase 2: Success metrics"
         rf"^\s{{0,3}}(?:[-*+]\s+|\d+[.)]\s+)?(?:\*\*|__){name}(?:\*\*|__)\s*[:*]?",  # e.g. "- **States**:"
     ):
         if re.search(pattern, text, re.I | re.M):
@@ -215,7 +214,16 @@ def grade_code(g: dict, answer: str, files_out: dict[str, str], ctx: dict) -> di
     return {"pass": None, "detail": f"unknown grader {kind}"}
 
 
+# Files an agent may not write in coding tasks: they can switch tests off or change how Python starts.
+TEST_CONFIG = {"conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml", "sitecustomize.py",
+               "usercustomize.py", ".coveragerc"}
+SKIPPED = re.compile(r"\b\d+ skipped\b|\bno tests ran\b", re.I)
+
+
 def run_command(g: dict, files_out: dict[str, str], ctx: dict) -> dict:
+    blocked = [p for p in files_out if Path(p).name in TEST_CONFIG or p.endswith(".pth")]
+    if blocked:
+        return {"pass": False, "detail": f"changed test configuration ({', '.join(blocked)}), which is not allowed"}
     with tempfile.TemporaryDirectory() as tmp:
         ws = Path(tmp)
         for path, text in ctx["fixtures"].items():
@@ -236,6 +244,8 @@ def run_command(g: dict, files_out: dict[str, str], ctx: dict) -> dict:
         except subprocess.TimeoutExpired:
             return {"pass": False, "detail": f"`{g['run']}` timed out"}
         ok = r.returncode == g.get("expect_exit", 0)
+        if ok and SKIPPED.search(r.stdout + r.stderr):
+            return {"pass": False, "detail": f"`{g['run']}` skipped tests; every test must actually run"}
         tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
         return {"pass": ok, "detail": f"`{g['run']}` exit {r.returncode}: {' | '.join(tail)}"[:300]}
 
@@ -325,7 +335,7 @@ def run_task(agent, task: dict, model: str, ctx: dict, system: str) -> dict:
     ctx["fixtures"] = files
     ctx["evals_dir"] = agent.evals_path.parent
     user = build_user_message(task, files)
-    if ctx.get("no_think"):
+    if ctx.get("no_think") and "qwen3" in model.lower():
         user += "\n\n/no_think"  # Qwen3 switch: answer without a long thinking phase
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     record = {"agent": agent.name, "task": task["id"], "model": model, "graders": []}
@@ -353,7 +363,10 @@ def grade(record: dict, task: dict, ctx: dict) -> dict:
     for g in task.get("graders") or []:
         if ctx["sleep"]:
             time.sleep(ctx["sleep"])
-        res = grade_rubric(g, task, answer, ctx) if g["type"] == "rubric" else grade_code(g, answer, files_out, ctx)
+        try:
+            res = grade_rubric(g, task, answer, ctx) if g["type"] == "rubric" else grade_code(g, answer, files_out, ctx)
+        except Exception as e:  # noqa: BLE001 - a broken test is a grading problem, not the agent's fault
+            res = {"pass": None, "grading_error": True, "detail": f"grader crashed ({type(e).__name__}: {e})"[:300]}
         res["type"] = g["type"]
         record["graders"].append(res)
         if res["pass"] is False:

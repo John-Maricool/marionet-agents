@@ -24,5 +24,5 @@ capabilities:
     gemini-cli: [web_fetch]
   delegate:
     description: Hand a task to another agent. Leads and Chief of Staff only.
-    claude-code: [Task]
+    claude-code: [Agent, Task]   # Agent in current Claude Code; Task in older versions
     gemini-cli: null
