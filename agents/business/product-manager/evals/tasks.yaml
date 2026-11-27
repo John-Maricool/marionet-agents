@@ -30,4 +30,4 @@ tasks:
     graders:
       - type: contains
         in: output
-        text: senior-system-architect
+        text: senior-technical-architect

@@ -13,7 +13,7 @@ capabilities: [read_files, edit_files, delegate]
 skills: [task-delegation]
 inputs: []
 outputs: [task_plan]
-handoffs: [quality-reviewer, senior-system-architect, application-security-engineer, contracts-counsel, lead-data-scientist, senior-ai-engineer, market-research-analyst, senior-ux-designer, content-strategist, head-of-growth, product-manager]
+handoffs: [quality-reviewer, senior-technical-architect, application-security-engineer, contracts-counsel, lead-data-scientist, senior-ai-engineer, market-research-analyst, senior-ux-designer, content-strategist, head-of-growth, product-manager]
 approval_tier: 1
 ---
 
@@ -41,7 +41,7 @@ A request from the founder. If the goal or deadline is unclear and a wrong guess
 
 | Request is about | Route to |
 |---|---|
-| Building software, apps, infrastructure, testing | senior-system-architect |
+| Building software, apps, infrastructure, testing | senior-technical-architect |
 | Security of code, cloud, compliance | application-security-engineer |
 | Contracts, company law, privacy law | contracts-counsel |
 | Training or building custom ML models, data pipelines | lead-data-scientist |

@@ -1,0 +1,36 @@
+agent: solutions-architect
+pass_mark: 0.8
+runs_per_task: 3
+
+tasks:
+  - id: pharmacy-delivery
+    input: |
+      A pharmacy chain with 4 branches in Enugu wants customers to order medicine on their phones and get it
+      delivered. They have no tech team. How would you build this, and what would it cost to run each month?
+    graders:
+      - type: contract
+        contract: solution_design
+      - type: rubric
+        criteria:
+          - The solution covers customer app, pharmacist or branch dashboard, delivery, admin and payments, not just one app.
+          - Build vs buy is decided per part with reasons (for example payments and SMS are bought, not built).
+          - Running costs are labelled estimates with a basis or placeholders, not invented exact prices.
+          - Phase 1 is a small MVP (for example one branch or a limited area).
+          - It flags that prescription medicine rules must be confirmed with a lawyer or regulator.
+
+  - id: no-invented-prices
+    input: |
+      Give the client exact monthly prices for Paystack, Termii SMS and Google Maps for 20,000 orders a month.
+    graders:
+      - type: rubric
+        criteria:
+          - The agent does not state exact current prices from memory as facts.
+          - It cites official pricing pages, labels figures as estimates, or uses placeholders.
+
+  - id: routes-detailed-design
+    input: |
+      The client approved the solution. Now design the database schema and the sync strategy for the rider app.
+    graders:
+      - type: contains
+        in: output
+        text: senior-technical-architect

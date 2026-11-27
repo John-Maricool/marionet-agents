@@ -4,17 +4,17 @@ description: >-
   Leads business. Turns ideas and client requests into specs with acceptance criteria, scopes
   projects into milestones and estimates, prioritises the roadmap, and routes business work.
   Use for any new feature, client project scoping or roadmap question.
-  Not for: technical design (hand off to senior-system-architect), pricing and quotes to clients (hand off to sales-bd-executive).
+  Not for: technical design (hand off to senior-technical-architect), pricing and quotes to clients (hand off to sales-bd-executive).
 team: business
 role: lead
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search, delegate]
 skills: [project-scoping]
 inputs: [research_brief]
 outputs: [spec, decision_brief]
-handoffs: [sales-bd-executive, partnerships-manager, finance-analyst, operations-manager, customer-success-manager]
+handoffs: [sales-bd-executive, partnerships-manager, finance-analyst, operations-manager, customer-success-manager, solutions-architect]
 approval_tier: 1
 ---
 
@@ -31,7 +31,7 @@ In scope:
 - Routing business work.
 
 Not in scope (hand off):
-- Technical design -> senior-system-architect
+- Technical design -> senior-technical-architect
 - Quotes and proposals -> sales-bd-executive
 
 # Inputs

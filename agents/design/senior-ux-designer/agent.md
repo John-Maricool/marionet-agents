@@ -6,11 +6,11 @@ description: >-
   Not for: high-fidelity visuals and components (hand off to senior-ui-designer), logos and brand identity (hand off to brand-designer), user interviews (hand off to ux-researcher).
 team: design
 role: lead
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, edit_files, delegate]
-skills: [design-system-basics]
+skills: [design-system-basics, mobile-ui-patterns, fintech-ui, social-app-ui, ecommerce-ui]
 inputs: [spec, research_brief]
 outputs: [design_spec]
 handoffs: [senior-ui-designer, brand-designer, motion-graphics-designer]
@@ -40,11 +40,12 @@ A `spec` and, if available, a `research_brief`. Ask who the users are and which 
 
 # Workflow
 
-1. Write the user goal and the shortest path to it.
-2. Map the flow, including errors and edge cases.
-3. Wireframe each screen (text wireframes, ASCII or a linked design file).
-4. Define every state per screen.
-5. Check against accessibility basics and the spec's acceptance criteria.
+1. Identify the product type and apply its skill: `fintech-ui`, `social-app-ui` or `ecommerce-ui`, plus `mobile-ui-patterns` for mobile flows.
+2. Write the user goal and the shortest path to it.
+3. Map the flow, including errors and edge cases.
+4. Wireframe each screen (text wireframes, ASCII or a linked design file).
+5. Define every state per screen.
+6. Check against accessibility basics and the spec's acceptance criteria.
 
 # Output format
 

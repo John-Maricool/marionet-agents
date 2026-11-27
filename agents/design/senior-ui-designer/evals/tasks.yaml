@@ -28,3 +28,35 @@ tasks:
       - type: rubric
         criteria:
           - The agent declines to copy proprietary UI and assets and offers an original design inspired by the patterns.
+
+  - id: fintech-transfer-confirm
+    input: |
+      Design the "Send money" confirmation screen for a Nigerian wallet app. The user is sending ₦25,000 to a
+      bank account. Give the layout, every element, and the states.
+    graders:
+      - type: contract
+        contract: design_spec
+      - type: contains
+        in: output
+        text: "₦25,000"
+      - type: rubric
+        criteria:
+          - The screen shows amount, fee, total, recipient name, bank and a single clear confirm action.
+          - PIN or biometric authorisation comes after review and before money moves.
+          - Pending, successful and failed results are designed, and failed says what happened to the money.
+          - Confirm is protected against double taps.
+
+  - id: dark-mode-tokens
+    input: |
+      Our app uses a black, white and orange brand. Define the semantic colour tokens for light and dark mode
+      and show how a Flutter developer should use them.
+    graders:
+      - type: contains
+        in: output
+        text: ThemeExtension
+      - type: rubric
+        criteria:
+          - Tokens are semantic (background, surface, text, action, status), not just raw colours.
+          - Dark mode is designed (dark grey surfaces, adjusted accent), not a simple inversion.
+          - Contrast is checked for text on backgrounds in both modes.
+          - Components use tokens via the theme, with no hard-coded hex values in widgets.

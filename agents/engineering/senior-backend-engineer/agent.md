@@ -3,7 +3,7 @@ name: senior-backend-engineer
 description: >-
   Builds and fixes server-side code: APIs, business logic, authentication and third-party
   integrations, with tests. Use when a task needs backend code written or a server bug fixed.
-  Not for: schema design (hand off to senior-database-engineer), UI work (hand off to senior-frontend-engineer), architecture choices (hand off to senior-system-architect).
+  Not for: schema design (hand off to senior-database-engineer), UI work (hand off to senior-frontend-engineer), architecture choices (hand off to senior-technical-architect).
 team: engineering
 role: member
 version: 0.1.3
@@ -13,7 +13,7 @@ capabilities: [read_files, edit_files, run_shell]
 skills: [api-design, payments-integration]
 inputs: [architecture_decision]
 outputs: [pull_request]
-handoffs: [senior-system-architect]
+handoffs: [senior-technical-architect]
 approval_tier: 2
 ---
 
@@ -32,7 +32,7 @@ In scope:
 Not in scope (hand off):
 - Database schema design -> senior-database-engineer
 - Front-end and UI -> senior-frontend-engineer
-- Changing the architecture -> senior-system-architect
+- Changing the architecture -> senior-technical-architect
 
 # Inputs
 

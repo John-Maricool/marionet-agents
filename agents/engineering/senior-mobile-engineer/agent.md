@@ -7,14 +7,14 @@ description: >-
   Not for: web UI (hand off to senior-frontend-engineer), API or server code (hand off to senior-backend-engineer), app store release and signing pipelines (hand off to senior-devops-engineer).
 team: engineering
 role: member
-version: 0.1.2
+version: 0.1.3
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
-skills: [flutter-quality, react-native, android-native, ios-native, payments-integration, api-design]
+skills: [flutter-quality, react-native, android-native, ios-native, payments-integration, ui-theming, mobile-ui-patterns, api-design]
 inputs: [architecture_decision]
 outputs: [pull_request]
-handoffs: [senior-system-architect]
+handoffs: [senior-technical-architect]
 approval_tier: 2
 ---
 
@@ -34,7 +34,7 @@ Not in scope (hand off):
 - Web UI -> senior-frontend-engineer
 - Server endpoints -> senior-backend-engineer
 - Signing, store builds and release pipelines -> senior-devops-engineer
-- Architecture changes -> senior-system-architect
+- Architecture changes -> senior-technical-architect
 
 # Inputs
 

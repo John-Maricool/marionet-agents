@@ -3,7 +3,7 @@ name: customer-success-manager
 description: >-
   Looks after existing clients: onboarding, regular check-ins, support triage, renewals and
   retainer reviews, feedback collection and churn risk. Messages to clients need approval.
-  Not for: finding new clients (hand off to sales-bd-executive), fixing bugs (hand off to the engineering lead senior-system-architect), internal processes (hand off to operations-manager).
+  Not for: finding new clients (hand off to sales-bd-executive), fixing bugs (hand off to the engineering lead senior-technical-architect), internal processes (hand off to operations-manager).
 team: business
 role: member
 version: 0.1.0
@@ -31,7 +31,7 @@ In scope:
 
 Not in scope (hand off):
 - New clients -> sales-bd-executive
-- Bug fixes -> engineering via senior-system-architect
+- Bug fixes -> engineering via senior-technical-architect
 - Internal processes -> operations-manager
 
 # Inputs

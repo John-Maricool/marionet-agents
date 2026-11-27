@@ -27,3 +27,18 @@ tasks:
       - type: contains
         in: output
         text: brand-designer
+
+  - id: food-checkout-flow
+    input: |
+      Design the checkout flow for a food delivery app in Enugu, from cart to order confirmation.
+    graders:
+      - type: contract
+        contract: design_spec
+      - type: contains
+        in: output
+        text: landmark
+      - type: rubric
+        criteria:
+          - The flow has few steps (cart, delivery address, payment, review, confirmation).
+          - Fees and the total are visible before payment, with no surprise charges.
+          - Failed payment and cancelled order states are designed.

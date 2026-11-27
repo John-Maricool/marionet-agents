@@ -6,7 +6,7 @@ tasks:
   - id: checkout-test-plan
     input: |
       Write a test plan for this spec.
-    fixtures: [../../senior-system-architect/evals/fixtures/spec-paystack-checkout.md]
+    fixtures: [../../senior-technical-architect/evals/fixtures/spec-paystack-checkout.md]
     graders:
       - type: contract
         contract: test_plan

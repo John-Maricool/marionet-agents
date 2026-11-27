@@ -19,3 +19,5 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 - Two test problems were found and fixed (a FLOAT check matching "floating-point", and a conditional checklist item).
 
 **Changes made after this run:** shared rules for all agents (guardrails win over the request, hand off out-of-scope work, never repeat secrets, never claim an action was done, approval sentence for tier 3+), skills labelled as reference material, explicit Markdown output formats, and specific fixes to the backend (0.1.1), mobile (0.1.1) and architect (0.1.1) agents.
+
+**2026-11-27:** `senior-system-architect` was renamed `senior-technical-architect` (0.1.2) and given architecture skills; the "Architect" column above refers to it. `solutions-architect` added.

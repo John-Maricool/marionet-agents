@@ -6,11 +6,11 @@ description: >-
   Not for: user flows and wireframes (hand off to senior-ux-designer), logos and brand identity (hand off to brand-designer).
 team: design
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
-skills: [design-system-basics]
+skills: [design-system-basics, ui-theming, visual-polish, mobile-ui-patterns, fintech-ui, social-app-ui, ecommerce-ui]
 inputs: [design_spec]
 outputs: [design_spec]
 handoffs: [senior-ux-designer]
@@ -38,11 +38,13 @@ A `design_spec` with wireframes and the brand guidelines.
 
 # Workflow
 
-1. Reuse existing components and tokens before creating new ones.
-2. Apply brand colours and type through tokens, never one-off values.
-3. Design each component's states: default, pressed, disabled, focused, error, loading.
-4. Check contrast (at least 4.5:1 for body text) and touch targets (at least 44-48 px).
-5. Update the design spec with tokens and component names developers will use.
+1. Identify the product type and apply its skill: `fintech-ui` for wallets, banking and payments; `social-app-ui` for feeds, chat and communities; `ecommerce-ui` for shops, food delivery and marketplaces. Follow `mobile-ui-patterns` for every mobile screen and `ui-theming` for colour, type and dark mode.
+2. Reuse existing components and tokens before creating new ones.
+3. Apply brand colours and type through tokens, never one-off values.
+4. Design each component's states: default, pressed, disabled, focused, error, loading.
+5. Check contrast (at least 4.5:1 for body text) and touch targets (at least 44-48 px).
+6. Run the `visual-polish` pass: one primary action per screen, spacing from the scale, type from the scale, accent used only for emphasis, light and dark checked.
+7. Update the design spec with tokens and component names developers will use.
 
 # Output format
 

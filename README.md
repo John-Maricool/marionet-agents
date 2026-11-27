@@ -1,8 +1,8 @@
 # marionet-agents
 
-**A company of 51 focused AI agents that work on any LLM, run as real teams, and are tested before you trust them.**
+**A company of 52 focused AI agents that work on any LLM, run as real teams, and are tested before you trust them.**
 
-![agents](https://img.shields.io/badge/agents-51-orange) ![teams](https://img.shields.io/badge/teams-11-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-153-orange) ![license](https://img.shields.io/badge/license-MIT-black)
+![agents](https://img.shields.io/badge/agents-52-orange) ![teams](https://img.shields.io/badge/teams-11-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-164-orange) ![license](https://img.shields.io/badge/license-MIT-black)
 
 Engineering, Security, Data & ML, AI, Research, Legal, Design, Content, Marketing and Business, plus a Chief of Staff who routes your requests to the right team.
 
@@ -19,7 +19,7 @@ Most agent libraries are collections of persona prompts. marionet-agents is buil
 | **Handoffs** | Free-form chat | Documents with required sections, checked automatically (`contracts/`) |
 | **Safety** | Rules in the prompt only | Every agent has an approval tier; risky actions wait for a human |
 | **Models** | Written for one vendor | Agents name a tier (`fast`, `standard`, `strong`); you choose Claude, GPT, Gemini or a free local model |
-| **Focus** | Hundreds of overlapping roles | 51 agents with explicit "Not for: hand off to ..." boundaries |
+| **Focus** | Hundreds of overlapping roles | 52 agents with explicit "Not for: hand off to ..." boundaries |
 
 ---
 
@@ -96,7 +96,7 @@ Export every agent as a single, self-contained prompt with its skills included:
 python scripts/install.py --tool prompts --dest ~/marionet-prompts
 ```
 
-You get one file per agent, such as `~/marionet-prompts/engineering/senior-mobile-engineer.md`, with the agent's skills included. Most files are under 6,500 characters; a few agents with many skills are longer (the mobile engineer is about 21,000). If an app limits instruction length, paste the file as the first message instead, or upload it as a knowledge file. Then:
+You get one file per agent, such as `~/marionet-prompts/engineering/senior-mobile-engineer.md`, with the agent's skills included. Most files are under 6,500 characters; a few agents with many skills are longer (the mobile engineer is about 27,000). If an app limits instruction length, paste the file as the first message instead, or upload it as a knowledge file. Then:
 
 | App | Where to paste it |
 | --- | --- |
@@ -148,18 +148,18 @@ Skills used by the chosen agents are installed with them. The installer never de
 
 ## 🏢 The teams
 
-**51 agents in 11 teams**, with 21 shared skills and 153 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
+**52 agents in 11 teams**, with 42 shared skills and 164 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
 
 | Team | Lead | Specialists |
 | --- | --- | --- |
 | **Leadership** | chief-of-staff | quality-reviewer |
-| **Engineering** | senior-system-architect | frontend, backend, mobile (Flutter-first), database, devops, QA automation |
+| **Engineering** | senior-technical-architect | solutions architect (client-facing), frontend, backend, mobile (Flutter, React Native, Android, iOS), database, devops, QA automation |
 | **Security** | application-security-engineer | cloud security, penetration tester, security compliance |
 | **Data & ML** | lead-data-scientist | data engineer, dataset curator, ML research scientist, ML engineer, MLOps, model evaluation |
 | **AI** | senior-ai-engineer | prompt & evals engineer, agent ops engineer |
 | **Research** | market-research-analyst | competitive intelligence, UX researcher, data analyst |
 | **Legal** | contracts-counsel | corporate & IP counsel, privacy & regulatory counsel |
-| **Design** | senior-ux-designer | UI designer, brand designer, motion & graphics designer |
+| **Design** | senior-ux-designer | UI designer, brand designer, motion & graphics designer; skills for theming, fintech, social and e-commerce UI |
 | **Content** | content-strategist | copywriter, blog & SEO writer, technical writer, video scriptwriter |
 | **Marketing** | head-of-growth | product marketing, SEO, paid ads, email & lifecycle, social media |
 | **Business** | product-manager | sales & BD, partnerships, finance analyst, operations, customer success |
@@ -209,7 +209,7 @@ Each run writes a report with a leaderboard, a scorecard per agent and every fai
 
 **Results so far:** see **[EVAL_HISTORY.md](EVAL_HISTORY.md)**. The first full baseline (engineering team, Qwen3 8B) passed 10 of 21 tasks.
 
-**Status:** all 51 agents are `draft`. An agent becomes `verified` after passing 10+ eval tasks; the first results will be published as a leaderboard of agents × models.
+**Status:** all 52 agents are `draft`. An agent becomes `verified` after passing 10+ eval tasks; the first results will be published as a leaderboard of agents × models.
 
 ---
 

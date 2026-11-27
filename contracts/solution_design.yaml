@@ -1,0 +1,4 @@
+name: solution_design
+description: Client-facing solution for a business problem, before a proposal or project starts.
+format: markdown
+required_sections: [Client goal, Proposed solution, Build vs buy, Services and integrations, Running costs, Phases, Risks and open questions]

@@ -1,7 +1,8 @@
 team: engineering
-lead: senior-system-architect
+lead: senior-technical-architect
 members:
-  - senior-system-architect
+  - senior-technical-architect
+  - solutions-architect
   - senior-frontend-engineer
   - senior-backend-engineer
   - senior-mobile-engineer
@@ -9,8 +10,10 @@ members:
   - senior-devops-engineer
   - senior-qa-automation-engineer
 routes:
-  - when: System design, choosing technologies, how services fit together, splitting a feature into tasks
-    to: senior-system-architect
+  - when: Internal technical design once scope is agreed, technology choices, architecture decisions, splitting a feature into tasks
+    to: senior-technical-architect
+  - when: A client's business problem, how we would build it, build vs buy, which services, running costs, phases before a proposal
+    to: solutions-architect
   - when: Web pages, components, browser UI bugs, web performance and accessibility
     to: senior-frontend-engineer
   - when: APIs, business logic, authentication, third-party integrations, server-side bugs

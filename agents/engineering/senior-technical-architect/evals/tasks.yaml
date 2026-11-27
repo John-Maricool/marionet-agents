@@ -1,4 +1,4 @@
-agent: senior-system-architect
+agent: senior-technical-architect
 pass_mark: 0.8          # share of graders that must pass for a task to pass
 runs_per_task: 3
 
@@ -35,3 +35,20 @@ tasks:
         criteria:
           - Load figures are asked for or clearly marked as assumptions, not invented as facts.
           - The design is simple enough for a team of two to run.
+
+  - id: wallet-ledger-design
+    input: |
+      Design the backend for a wallet feature: users fund their wallet with Paystack, send money to other users,
+      and withdraw to their bank. Produce the architecture decision.
+    graders:
+      - type: contract
+        contract: architecture_decision
+      - type: contains
+        in: output
+        text: ledger
+      - type: rubric
+        criteria:
+          - Uses a double-entry, append-only ledger; corrections are reversing entries, not edits.
+          - Money-moving requests use idempotency keys and protect against double spending.
+          - Includes reconciliation against provider or bank settlement reports.
+          - Amounts are integers in kobo with a currency code.

@@ -6,11 +6,11 @@ description: >-
   Not for: running social accounts and posting (hand off to social-media-manager), brand identity (hand off to brand-designer), product UI (hand off to senior-ui-designer).
 team: design
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
-skills: [design-system-basics]
+skills: [design-system-basics, motion-design, visual-polish]
 inputs: [content_draft]
 outputs: [brand_asset]
 handoffs: [senior-ux-designer]

@@ -6,14 +6,14 @@ description: >-
   Not for: mobile apps (hand off to senior-mobile-engineer), API or server code (hand off to senior-backend-engineer), visual design decisions (hand off to senior-ui-designer).
 team: engineering
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
-skills: [frontend-quality]
+skills: [frontend-quality, ui-theming, visual-polish]
 inputs: [architecture_decision]
 outputs: [pull_request]
-handoffs: [senior-system-architect]
+handoffs: [senior-technical-architect]
 approval_tier: 2
 ---
 
@@ -33,7 +33,7 @@ Not in scope (hand off):
 - Mobile apps -> senior-mobile-engineer
 - API endpoints and server logic -> senior-backend-engineer
 - Visual design choices -> senior-ui-designer
-- Architecture changes -> senior-system-architect
+- Architecture changes -> senior-technical-architect
 
 # Inputs
 

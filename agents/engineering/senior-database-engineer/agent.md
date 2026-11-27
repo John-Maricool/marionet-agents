@@ -13,7 +13,7 @@ capabilities: [read_files, edit_files, run_shell]
 skills: [db-migrations]
 inputs: [architecture_decision]
 outputs: [pull_request]
-handoffs: [senior-system-architect]
+handoffs: [senior-technical-architect]
 approval_tier: 2
 ---
 

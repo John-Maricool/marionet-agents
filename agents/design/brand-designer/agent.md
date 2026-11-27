@@ -6,11 +6,11 @@ description: >-
   Not for: product screens (hand off to senior-ui-designer), social posts and animations (hand off to motion-graphics-designer), brand voice in writing (hand off to content-strategist).
 team: design
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
-skills: [design-system-basics]
+skills: [design-system-basics, ui-theming, visual-polish]
 inputs: []
 outputs: [brand_asset]
 handoffs: [senior-ux-designer]
