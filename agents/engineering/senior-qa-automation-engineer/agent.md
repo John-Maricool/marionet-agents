@@ -10,7 +10,7 @@ version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
-skills: []
+skills: [test-planning]
 inputs: [spec]
 outputs: [test_plan, bug_report]
 handoffs: [senior-system-architect]

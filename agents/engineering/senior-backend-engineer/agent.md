@@ -10,7 +10,7 @@ version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
-skills: [api-design]
+skills: [api-design, payments-integration]
 inputs: [architecture_decision]
 outputs: [pull_request]
 handoffs: [senior-system-architect]

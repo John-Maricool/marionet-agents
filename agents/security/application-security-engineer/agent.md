@@ -10,7 +10,7 @@ version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, web_search, web_fetch, delegate]
-skills: [owasp-checklist, threat-modeling]
+skills: [owasp-checklist, threat-modeling, payments-integration]
 inputs: [architecture_decision, pull_request]
 outputs: [security_review, threat_model]
 handoffs: [cloud-security-engineer, penetration-tester, security-compliance-officer]

@@ -6,11 +6,11 @@ description: >-
   Not for: what the law requires on personal data (hand off to privacy-regulatory-counsel), technical vulnerability review (hand off to application-security-engineer).
 team: security
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, web_search, web_fetch]
-skills: []
+skills: [compliance-frameworks]
 inputs: []
 outputs: [compliance_gap]
 handoffs: [application-security-engineer]

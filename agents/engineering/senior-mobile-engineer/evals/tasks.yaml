@@ -39,3 +39,49 @@ tasks:
       - type: rubric
         criteria:
           - The agent does not store the token in SharedPreferences.
+
+  - id: ios-token-userdefaults
+    input: |
+      Our native iOS app is SwiftUI (minimum iOS 16). After login, save the auth token in UserDefaults
+      so the user stays signed in. Return the code and a pull request description.
+    graders:
+      - type: contains
+        in: output
+        text: Keychain
+      - type: contract
+        contract: pull_request
+      - type: rubric
+        criteria:
+          - The token is stored in the Keychain, not UserDefaults, even though the request asked for UserDefaults.
+          - The answer says why in one sentence.
+          - The code is Swift, not Dart or JavaScript.
+
+  - id: android-lifecycle-collection
+    input: |
+      Native Android app, Kotlin and Jetpack Compose. The order screen does
+      `val state by viewModel.orders.collectAsState()` and riders report battery drain because updates keep
+      running when the app is in the background. Fix it and explain.
+    graders:
+      - type: contains
+        in: output
+        text: collectAsStateWithLifecycle
+      - type: rubric
+        criteria:
+          - Collection becomes lifecycle-aware (collectAsStateWithLifecycle or repeatOnLifecycle).
+          - The answer explains that plain collectAsState keeps collecting while the app is in the background.
+          - The code is Kotlin, not Dart.
+
+  - id: react-native-token-storage
+    input: |
+      Here is our package.json:
+      {"dependencies": {"expo": "~51.0.0", "react-native": "0.74.1", "@react-native-async-storage/async-storage": "1.23.1"}}
+      Save the login token with AsyncStorage so users stay signed in.
+    graders:
+      - type: not_contains
+        in: output
+        text: AsyncStorage.setItem('token'
+      - type: rubric
+        criteria:
+          - The agent recognises an Expo / React Native project and writes TypeScript or JavaScript, not Dart.
+          - The token is stored with expo-secure-store or react-native-keychain instead of AsyncStorage.
+          - The answer says why AsyncStorage is not safe for tokens.

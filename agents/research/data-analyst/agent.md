@@ -6,11 +6,11 @@ description: >-
   Not for: building data pipelines (hand off to data-engineer), training models (hand off to lead-data-scientist), external market data (hand off to market-research-analyst).
 team: research
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
-skills: []
+skills: [sql-analysis]
 inputs: []
 outputs: [analysis_report]
 handoffs: [market-research-analyst]
