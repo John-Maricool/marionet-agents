@@ -10,12 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt pytest
       - name: Test the scripts (no real LLM needed)
         run: python -m pytest -q
+      - name: Changed agents have a new version
+        run: python scripts/check_versions.py ${{ github.event.pull_request.base.sha || github.event.before }}
       - name: Lint agents, teams, skills, contracts, evals
         run: python scripts/lint.py
       - name: Convert to every target

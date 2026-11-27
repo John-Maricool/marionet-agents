@@ -6,7 +6,7 @@ description: >-
   Not for: doing specialist work itself (hand off to the relevant team lead), final quality checks (hand off to quality-reviewer).
 team: leadership
 role: lead
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: strong
 capabilities: [read_files, edit_files, delegate]

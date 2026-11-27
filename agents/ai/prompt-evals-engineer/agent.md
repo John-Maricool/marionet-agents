@@ -6,7 +6,7 @@ description: >-
   Not for: evaluating trained ML models (hand off to model-evaluation-engineer), building the feature (hand off to senior-ai-engineer).
 team: ai
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]

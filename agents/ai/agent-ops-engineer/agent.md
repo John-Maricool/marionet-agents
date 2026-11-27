@@ -6,7 +6,7 @@ description: >-
   Not for: AI features in products (hand off to senior-ai-engineer), writing prompt test sets for products (hand off to prompt-evals-engineer).
 team: ai
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]

@@ -149,3 +149,22 @@ def test_examiner_skipping_criteria_is_not_the_agents_fault(tmp_path):
     rec = json.loads((out / "raw.jsonl").read_text().splitlines()[0])
     assert rec["incomplete"] and not rec["passed"]
     assert any("did not judge criteria" in e for e in rec["grading_errors"])
+
+
+def test_version_check_catches_unbumped_agent(tmp_path):
+    import shutil
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo, ignore=shutil.ignore_patterns(".git", "dist", "results", "__pycache__", ".pytest_cache"))
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=repo,  # noqa: E731
+                                    check=True, capture_output=True, text=True).stdout
+    git("init", "-q"); git("add", "-A"); git("commit", "-qm", "base")
+    base = git("rev-parse", "HEAD").strip()
+    agent = repo / "agents/design/brand-designer/agent.md"
+    agent.write_text(agent.read_text() + "\n<!-- changed -->\n")
+    git("commit", "-qam", "change without bump")
+    r = subprocess.run([sys.executable, "scripts/check_versions.py", base], cwd=repo, capture_output=True, text=True)
+    assert r.returncode == 1 and "brand-designer" in r.stdout
+    subprocess.run([sys.executable, "scripts/check_versions.py", "--fix", base], cwd=repo, check=True, capture_output=True)
+    git("commit", "-qam", "bump")
+    r = subprocess.run([sys.executable, "scripts/check_versions.py", base], cwd=repo, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout

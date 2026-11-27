@@ -6,7 +6,7 @@ description: >-
   Not for: animation and graphics production (hand off to motion-graphics-designer), posting and scheduling (hand off to social-media-manager).
 team: content
 role: member
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files]

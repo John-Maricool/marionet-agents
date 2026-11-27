@@ -6,7 +6,7 @@ description: >-
   Not for: finances and invoices (hand off to finance-analyst), contracts (hand off to contracts-counsel), client relationship issues (hand off to customer-success-manager).
 team: business
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: fast
 capabilities: [read_files, edit_files]

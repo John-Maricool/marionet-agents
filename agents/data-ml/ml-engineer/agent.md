@@ -6,7 +6,7 @@ description: >-
   Not for: choosing the approach (hand off to ml-research-scientist), serving infrastructure and monitoring (hand off to mlops-engineer).
 team: data-ml
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]

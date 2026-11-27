@@ -238,6 +238,7 @@ All tool-specific code lives in [`scripts/convert.py`](scripts/convert.py) and [
 ```bash
 python scripts/lint.py      # must pass with 0 errors
 python scripts/roster.py    # updates ROSTER.md
+python scripts/check_versions.py --fix   # bumps the version of every agent you changed
 python -m pytest -q         # tests the scripts (if you changed scripts/)
 ```
 
@@ -258,6 +259,7 @@ scripts/install.py                 # install into your tool
 scripts/convert.py                 # build every tool's files into dist/
 scripts/lint.py                    # validate everything
 scripts/roster.py                  # regenerate ROSTER.md
+scripts/check_versions.py          # changed agents must have a new version
 scripts/eval.py                    # run eval tasks on any model and write a report
 tests/                             # tests for the scripts (fake models, no API keys)
 ```

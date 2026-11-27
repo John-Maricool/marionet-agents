@@ -6,7 +6,7 @@ description: >-
   Not for: building apps on top of LLM APIs (hand off to senior-ai-engineer), business dashboards (hand off to data-analyst).
 team: data-ml
 role: lead
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search, web_fetch, delegate]

@@ -6,7 +6,7 @@ description: >-
   Not for: writing final copy (hand off to copywriter), competitor research (hand off to competitive-intelligence-analyst).
 team: marketing
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search]

@@ -6,7 +6,7 @@ description: >-
   Not for: pipelines and warehouses (hand off to data-engineer), choosing the model (hand off to ml-research-scientist).
 team: data-ml
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell, web_search, web_fetch]

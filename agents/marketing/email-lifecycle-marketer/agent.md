@@ -6,7 +6,7 @@ description: >-
   Not for: one-to-one sales emails to named prospects (hand off to sales-bd-executive), landing page copy (hand off to copywriter).
 team: marketing
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files]

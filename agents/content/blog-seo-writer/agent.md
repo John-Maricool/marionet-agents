@@ -6,7 +6,7 @@ description: >-
   Not for: keyword research and technical SEO audits (hand off to seo-specialist), short landing page copy (hand off to copywriter).
 team: content
 role: member
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files, web_search, web_fetch]

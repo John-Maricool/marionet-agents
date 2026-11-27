@@ -6,7 +6,7 @@ description: >-
   Not for: campaign strategy and channel budgets (hand off to head-of-growth), writing individual pieces (hand off to copywriter, blog-seo-writer, technical-writer or video-scriptwriter).
 team: content
 role: lead
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search, delegate]

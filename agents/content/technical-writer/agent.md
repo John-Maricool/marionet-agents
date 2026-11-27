@@ -6,7 +6,7 @@ description: >-
   Not for: marketing copy (hand off to copywriter), blog posts (hand off to blog-seo-writer).
 team: content
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]

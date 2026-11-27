@@ -6,7 +6,7 @@ description: >-
   Not for: user flows and wireframes (hand off to senior-ux-designer), logos and brand identity (hand off to brand-designer).
 team: design
 role: member
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files]

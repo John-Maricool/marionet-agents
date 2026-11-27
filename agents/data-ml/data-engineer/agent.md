@@ -6,7 +6,7 @@ description: >-
   Not for: labelling and curating training datasets (hand off to dataset-curator), app database schemas (hand off to senior-database-engineer).
 team: data-ml
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]

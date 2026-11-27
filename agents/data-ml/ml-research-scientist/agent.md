@@ -6,7 +6,7 @@ description: >-
   Not for: writing production training code (hand off to ml-engineer), framing the business problem (hand off to lead-data-scientist).
 team: data-ml
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, edit_files, run_shell, web_search, web_fetch]

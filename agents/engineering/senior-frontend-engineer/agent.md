@@ -6,7 +6,7 @@ description: >-
   Not for: mobile apps (hand off to senior-mobile-engineer), API or server code (hand off to senior-backend-engineer), visual design decisions (hand off to senior-ui-designer).
 team: engineering
 role: member
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
