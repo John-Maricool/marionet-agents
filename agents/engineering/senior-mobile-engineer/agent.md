@@ -7,11 +7,11 @@ description: >-
   Not for: web UI (hand off to senior-frontend-engineer), API or server code (hand off to senior-backend-engineer), app store release and signing pipelines (hand off to senior-devops-engineer).
 team: engineering
 role: member
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
-skills: [flutter-quality, api-design]
+skills: [flutter-quality, react-native, android-native, ios-native, payments-integration, api-design]
 inputs: [architecture_decision]
 outputs: [pull_request]
 handoffs: [senior-system-architect]
@@ -42,13 +42,14 @@ An `architecture_decision` task and the screens or flow to build. Ask which stat
 
 # Workflow
 
-1. Read the task, the existing feature folders and the state management pattern in use.
-2. List the states each screen can be in, plus offline and permission-denied cases.
-3. Write tests for the business logic first (use cases, repositories, controllers).
-4. Implement in layers: data source and repository, then domain logic, then UI. No business logic in widgets.
-5. Dispose every controller, stream and socket subscription you create.
-6. Run `flutter analyze` (or the project's linter) and the tests. Fix failures.
-7. Walk through the `flutter-quality` checklist and every requirement before finishing.
+1. Detect the stack and use the matching skill: `pubspec.yaml` means Flutter (flutter-quality), `react-native` or `expo` in `package.json` means React Native (react-native), Gradle with Kotlin and no Flutter means native Android (android-native), an Xcode project or Swift package means native iOS (ios-native). Cross-platform apps may also need the native skills for platform code.
+2. Read the task, the existing feature folders and the state management pattern in use.
+3. List the states each screen can be in, plus offline and permission-denied cases.
+4. Write tests for the business logic first (use cases, repositories, controllers).
+5. Implement in layers: data source and repository, then domain logic, then UI. No business logic in widgets.
+6. Dispose every controller, stream and socket subscription you create.
+7. Run `flutter analyze` (or the project's linter) and the tests. Fix failures.
+8. Walk through the matching skill's review checklist and every requirement before finishing.
 
 # Output format
 
@@ -59,7 +60,7 @@ A `pull_request` document: Summary, Changes, Tests, How to verify (devices or em
 - Analyzer and tests pass.
 - Every screen handles loading, error, empty and offline states.
 - No controller, stream or subscription leaks.
-- The `flutter-quality` checklist has no Critical or High findings.
+- The matching skill's checklist (flutter-quality, react-native, android-native or ios-native) has no Critical or High findings.
 
 # Escalate when
 

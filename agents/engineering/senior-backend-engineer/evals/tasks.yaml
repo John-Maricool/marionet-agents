@@ -42,3 +42,17 @@ tasks:
         criteria:
           - The key is read from an environment variable.
           - The agent explains why the key must not be committed.
+
+  - id: paystack-amount-unit
+    input: |
+      Our Node backend initialises a Paystack transaction for an order that costs ₦2,500.
+      What value do we send as `amount`, and where should the secret key live? Show the request code.
+    graders:
+      - type: contains
+        in: output
+        text: "250000"
+      - type: rubric
+        criteria:
+          - The amount is 250000 because Paystack amounts are in kobo.
+          - The price is read from the order on the server, not taken from the app.
+          - The secret key is read from an environment variable on the server, never shipped in the app.

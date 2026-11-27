@@ -6,11 +6,11 @@ description: >-
   Not for: application code (hand off to senior-backend-engineer or senior-mobile-engineer), cloud security reviews (hand off to cloud-security-engineer).
 team: engineering
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
-skills: [deploy-checklist]
+skills: [deploy-checklist, mobile-release]
 inputs: [architecture_decision]
 outputs: [pull_request, deploy_plan]
 handoffs: [senior-system-architect]

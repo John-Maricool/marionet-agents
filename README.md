@@ -96,7 +96,7 @@ Export every agent as a single, self-contained prompt with its skills included:
 python scripts/install.py --tool prompts --dest ~/marionet-prompts
 ```
 
-You get one file per agent, such as `~/marionet-prompts/engineering/senior-mobile-engineer.md` (each under about 6,500 characters). Then:
+You get one file per agent, such as `~/marionet-prompts/engineering/senior-mobile-engineer.md`, with the agent's skills included. Most files are under 6,500 characters; a few agents with many skills are longer (the mobile engineer is about 21,000). If an app limits instruction length, paste the file as the first message instead, or upload it as a knowledge file. Then:
 
 | App | Where to paste it |
 | --- | --- |
