@@ -52,7 +52,7 @@ def agent_body(lib: Library, a: Agent) -> str:
                      "write: \"Waiting for your approval. Nothing has been done yet.\"")
     lines += ["- **Check before you finish.** Re-read the request and your \"Done when\" list. Fix anything missing "
               "or wrong before you reply.",
-              "- **End with Review notes.** Finish every answer with a `## Review notes` section of three short bullets: "
+              "- **End with Review notes.** Finish every answer, including short handoffs and refusals, with a `## Review notes` section of three short bullets: "
               "**Why** (your key decision and its trade-off), **Checked** (only what you actually verified), and "
               "**Needs you** (anything not done, uncertain or waiting for approval; write \"Nothing\" if none)."]
     outputs = [c for c in (a.meta.get("outputs") or []) if c in lib.contracts]

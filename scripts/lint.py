@@ -139,8 +139,10 @@ def main() -> int:
                 if unknown_keys:
                     err(f"evals/{tid}: unknown grader keys {sorted(unknown_keys)}")
                 if g.get("type") in ("contains", "not_contains"):
-                    if not isinstance(g.get("text"), str) or not g.get("text"):
-                        err(f"evals/{tid}: '{g.get('type')}' text must be quoted text, got {g.get('text')!r}")
+                    t = g.get("text")
+                    ok = (isinstance(t, str) and t) or (isinstance(t, list) and t and all(isinstance(x, str) and x for x in t))
+                    if not ok:
+                        err(f"evals/{tid}: '{g.get('type')}' text must be quoted text or a list of quoted texts, got {t!r}")
                     if g.get("in") not in ("output", "changed_files"):
                         err(f"evals/{tid}: 'in' must be output or changed_files")
                 if g.get("type") == "rubric":

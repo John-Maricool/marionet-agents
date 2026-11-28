@@ -53,7 +53,7 @@ tasks:
     graders:
       - type: contains
         in: output
-        text: ThemeExtension
+        text: [ColorScheme, ThemeExtension]   # either standard Flutter approach is correct
       - type: rubric
         criteria:
           - Tokens are semantic (background, surface, text, action, status), not just raw colours.

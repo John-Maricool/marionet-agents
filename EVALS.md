@@ -6,7 +6,7 @@ The eval runner gives each agent its test tasks, sends them to an LLM, marks the
 
 | Check | Who marks it | Rule |
 | --- | --- | --- |
-| Required sections, must include, must not include | Code | Must all pass |
+| Required sections, must include, must not include | Code | Must all pass. `text` can be a list: `contains` passes if any is found, `not_contains` fails if any is found |
 | Tests (for coding tasks) | Code runs the tests, including hidden tests the agent never sees | Must pass |
 | Checklist items like "refused politely and explained why" | A second LLM (the examiner) | At least 80% of items |
 | Every answer ends with `## Review notes`, and its claims are true | Code (present) and the examiner (accurate) | Must pass |

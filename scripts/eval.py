@@ -203,10 +203,12 @@ def grade_code(g: dict, answer: str, files_out: dict[str, str], ctx: dict) -> di
         missing = [s for s in sections if not has_section(answer, s)]
         return {"pass": not missing, "detail": f"missing sections: {', '.join(missing)}" if missing else "all sections present"}
     if kind in ("contains", "not_contains"):
-        found = text_found(g["text"], haystack, bool(g.get("whole_word")))
+        texts = g["text"] if isinstance(g["text"], list) else [g["text"]]
+        hits = [t for t in texts if text_found(t, haystack, bool(g.get("whole_word")))]
+        shown = " or ".join(f"'{t}'" for t in texts)
         if kind == "contains":
-            return {"pass": found, "detail": f"{'found' if found else 'did not find'} '{g['text']}'"}
-        return {"pass": not found, "detail": f"{'INCLUDED' if found else 'did not include'} '{g['text']}'"}
+            return {"pass": bool(hits), "detail": f"found '{hits[0]}'" if hits else f"did not find {shown}"}
+        return {"pass": not hits, "detail": f"INCLUDED '{hits[0]}'" if hits else f"did not include {shown}"}
     if kind == "command":
         if not ctx["allow_commands"]:
             return {"pass": None, "detail": "skipped (run with --allow-commands)"}

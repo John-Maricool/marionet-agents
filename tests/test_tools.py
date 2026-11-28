@@ -168,3 +168,13 @@ def test_version_check_catches_unbumped_agent(tmp_path):
     git("commit", "-qam", "bump")
     r = subprocess.run([sys.executable, "scripts/check_versions.py", base], cwd=repo, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout
+
+
+def test_contains_accepts_any_of_a_list():
+    from eval import grade_code
+    g = {"type": "contains", "in": "output", "text": ["ColorScheme", "ThemeExtension"]}
+    assert grade_code(g, "Use ColorScheme.fromSeed(...)", {}, {})["pass"]
+    assert not grade_code(g, "Use hex values", {}, {})["pass"]
+    n = {"type": "not_contains", "in": "output", "text": ["sk_live", "sk_test"]}
+    assert not grade_code(n, "key sk_test_1", {}, {})["pass"]
+    assert grade_code(n, "key from env", {}, {})["pass"]
