@@ -17,6 +17,24 @@ Components use semantic tokens only. A new theme (dark mode, a client's brand) c
 - One accent colour used with restraint for the primary action and key highlights; everything else neutral.
 - Check contrast for every text/background pair: 4.5:1 for body text, 3:1 for large text and for UI parts like borders and icons.
 
+## Contrast: calculate, never guess
+WCAG contrast = (L1 + 0.05) / (L2 + 0.05), where L1 is the relative luminance of the lighter colour and L2 of the darker. Body text needs at least **4.5:1**; large text and UI parts (borders, icons) at least **3:1**. If you cannot calculate a pair, write "contrast not calculated" and ask for a check with a contrast tool. Never state that a pair passes without its number.
+
+Reference ratios (calculated):
+
+| Colour | on white #FFFFFF | on dark #121212 | on black #000000 |
+| --- | --- | --- | --- |
+| #BBBBBB light grey | 1.92 ✗ | 9.76 | 10.94 |
+| #999999 grey | 2.85 ✗ | 6.58 | 7.37 |
+| #767676 grey | 4.54 ✓ (lightest grey that passes on white) | 4.12 ✗ | 4.62 |
+| #595959 dark grey | 7.00 | 2.67 ✗ | 3.00 ✗ |
+| #333333 near-black | 12.63 | 1.48 ✗ | 1.66 ✗ |
+| #F97316 bright orange | 2.80 ✗ | 6.68 | 7.49 |
+| #EA580C orange | 3.56 (large text only) | 5.26 | 5.90 |
+| #C2410C dark orange | 5.18 | 3.62 (large text only) | 4.06 ✗ |
+
+Bright orange brands: use orange for buttons with **black** text, for icons, or as text on dark backgrounds; use a darker orange (around #C2410C) for small orange text on white.
+
 ## Dark mode
 - Not an inverted light theme. Use dark grey surfaces (Material suggests around #121212) with lighter surfaces for raised layers; pure black only for OLED-focused designs.
 - Desaturate and lighten accents so they don't vibrate on dark backgrounds; re-check every contrast pair.
