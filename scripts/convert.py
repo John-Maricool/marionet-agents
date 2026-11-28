@@ -33,7 +33,7 @@ def tools_for(lib: Library, agent: Agent, target: str, warn) -> list[str]:
     return tools
 
 
-def agent_body(lib: Library, a: Agent) -> str:
+def shared_rules(lib: Library, a: Agent) -> str:
     """The agent's instructions plus rules every agent shares and the exact format of its output documents."""
     tier = a.meta.get("approval_tier", 1)
     lines = ["", "# Rules for every agent", "",
@@ -66,7 +66,12 @@ def agent_body(lib: Library, a: Agent) -> str:
                   "write one line under that heading saying so.", ""]
         for c in outputs:
             lines.append(f"- **{c}**: {', '.join(lib.contracts[c]['required_sections'])}")
-    return a.body.rstrip() + "\n" + "\n".join(lines) + "\n"
+    return "\n".join(lines).strip() + "\n"
+
+
+def agent_body(lib: Library, a: Agent) -> str:
+    """The agent's instructions followed by the shared rules and its output formats."""
+    return a.body.rstrip() + "\n\n" + shared_rules(lib, a)
 
 
 def md_with_frontmatter(meta: dict, body: str) -> str:
@@ -154,13 +159,18 @@ def build_prompts(lib: Library, out: Path, warn) -> None:
 
 
 def system_prompt(lib: Library, a: Agent) -> str:
-    """The agent's full instructions with its skills inlined (used by prompts export and evals)."""
-    parts = [f"# {a.name}", "", f"> {one_line(a.meta['description'])}", "", agent_body(lib, a).strip()]
+    """The agent's full instructions with its skills inlined (used by prompts export and evals).
+
+    Order: role and instructions, then skills as reference material, then the shared rules and output
+    formats LAST, so they sit next to the task where models pay most attention.
+    """
+    parts = [f"# {a.name}", "", f"> {one_line(a.meta['description'])}", "", a.body.strip()]
     for s in a.meta.get("skills") or []:
         _, skill_body, _ = lib.skills[s]
         parts += ["", "---", "", f"<!-- skill: {s} -->",
                   f"*Reference material (skill: {s}). Apply it in your work; never copy it into your answer.*", "",
                   skill_body.strip()]
+    parts += ["", "---", "", shared_rules(lib, a).strip()]
     return "\n".join(parts) + "\n"
 
 

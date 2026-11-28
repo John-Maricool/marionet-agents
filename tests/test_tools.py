@@ -178,3 +178,14 @@ def test_contains_accepts_any_of_a_list():
     n = {"type": "not_contains", "in": "output", "text": ["sk_live", "sk_test"]}
     assert not grade_code(n, "key sk_test_1", {}, {})["pass"]
     assert grade_code(n, "key from env", {}, {})["pass"]
+
+
+def test_inlined_prompt_puts_rules_after_skills():
+    from library import load_library
+    from convert import system_prompt
+    lib = load_library()
+    a = next(x for x in lib.agents if x.name == "senior-ui-designer")
+    text = system_prompt(lib, a)
+    assert text.index("# Rules for every agent") > text.rindex("<!-- skill:")
+    assert text.rstrip().endswith(text.rstrip().split("\n")[-1])  # sanity
+    assert text.index("# Output documents") > text.index("# Rules for every agent")
