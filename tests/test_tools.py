@@ -189,3 +189,14 @@ def test_inlined_prompt_puts_rules_after_skills():
     assert text.index("# Rules for every agent") > text.rindex("<!-- skill:")
     assert text.rstrip().endswith(text.rstrip().split("\n")[-1])  # sanity
     assert text.index("# Output documents") > text.index("# Rules for every agent")
+
+
+def test_inlined_prompt_gathers_skill_checklists_before_rules():
+    from library import load_library
+    from convert import system_prompt
+    lib = load_library()
+    a = next(x for x in lib.agents if x.name == "senior-ui-designer")
+    text = system_prompt(lib, a)
+    final = text.index("# Final checklist")
+    assert text.rindex("<!-- skill:") < final < text.index("# Rules for every agent")
+    assert "double tap" in text[final:text.index("# Rules for every agent")]

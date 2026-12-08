@@ -51,7 +51,7 @@ def shared_rules(lib: Library, a: Agent) -> str:
                      "or is signed needs human approval. Prepare it, and under \"Needs you\" in your Review notes "
                      "write: \"Waiting for your approval. Nothing has been done yet.\"")
     lines += ["- **Check before you finish.** Re-read the request and your \"Done when\" list, and go through the "
-              "checklist at the end of every skill you used. Fix anything missing or wrong before you reply.",
+              "checklist of every skill you used (the Final checklist, when there is one). Fix anything missing or wrong before you reply.",
               "- **End with Review notes.** Finish every answer, including short handoffs and refusals, with a `## Review notes` section of three short bullets: "
               "**Why** (your key decision and its trade-off), **Checked** (only what the answer itself shows evidence for, "
               "such as a calculated number, a test result or a quoted requirement; never a check you did not do), and "
@@ -170,8 +170,25 @@ def system_prompt(lib: Library, a: Agent) -> str:
         parts += ["", "---", "", f"<!-- skill: {s} -->",
                   f"*Reference material (skill: {s}). Apply it in your work; never copy it into your answer.*", "",
                   skill_body.strip()]
+    checklist = skill_checklist(lib, a)
+    if checklist:
+        parts += ["", "---", "", checklist.strip()]
     parts += ["", "---", "", shared_rules(lib, a).strip()]
     return "\n".join(parts) + "\n"
+
+
+def skill_checklist(lib: Library, a: Agent) -> str:
+    """Every skill's checklist items gathered in one place near the end, where small models pay most attention."""
+    lines = []
+    for s in a.meta.get("skills") or []:
+        items = [ln.strip() for ln in lib.skills[s][1].splitlines() if ln.strip().startswith("- [ ]")]
+        if items:
+            lines += ["", f"From `{s}`:"] + items
+    if not lines:
+        return ""
+    return "\n".join(["# Final checklist", "",
+                      "Before you reply, go through every item that applies to this request. "
+                      "If one is missing from your answer, add it."] + lines) + "\n"
 
 
 TARGETS = {

@@ -48,6 +48,8 @@ Design every state: **pending**, **successful**, **failed**, **reversed**, **ref
 
 ## Checklist
 - [ ] Fee and total shown before confirmation
+- [ ] PIN or biometric comes after the review screen and before money moves
+- [ ] Confirm is disabled while processing so a double tap cannot send twice
 - [ ] Recipient name confirmed before sending
 - [ ] Every transaction state designed; pending never looks successful
 - [ ] Hide balance, masking, auto-lock and screenshot protection considered

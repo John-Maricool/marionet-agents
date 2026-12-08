@@ -62,5 +62,6 @@ Bright orange brands: use orange for buttons with **black** text, for icons, or 
 ## Review checklist
 - [ ] No hard-coded colours or sizes in components
 - [ ] Every text/background pair passes contrast in light and dark
+- [ ] Any colour the request names is checked against the contrast table (or calculated); if it fails, say so with the ratio and give a passing alternative
 - [ ] Dark mode designed, not inverted
 - [ ] Theme switch needs no component changes

@@ -29,6 +29,14 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 | 2026-11-28 (run 2) | qwen3:8b (no-think) | gemma3:12b | answers `d139221`, marked `e906774` | 3/3 | 1/3 | 4/5 | 3/4 | **11/15** |
 | 2026-11-28 | qwen3:8b (no-think) | gemma3:12b | answers `8d93a24`, marked `cddfb78` | 3/3 | 3/3 | 2/5 | 3/4 | **11/15** |
 
+### 2026-12-09: UI designer only, rules moved last (`71c319b`)
+
+**3/5.** `no-copying` 0/3 → **3/3** (refusals now end with Review notes), button states and dark mode 3/3. But `fintech-transfer-confirm` fell 3/3 → **0/3** (no double-tap protection in any run, PIN missing once) and `contrast-fail` 2/3 → **1/3** (said #BBBBBB passes despite the contrast table).
+
+Reading: the 8B model pays most attention to what comes last. Rules last fixed the rules but pushed the skills into the middle, where it skimmed them. Double-tap protection was also missing from the `fintech-ui` checklist.
+
+**Changes made after this run:** inlined prompts now end with a **Final checklist** (every skill's checklist items in one place) just before the shared rules; `fintech-ui` checklist gained PIN placement and double-tap items; `ui-theming` checklist says to check any colour the request names.
+
 ### What run 2 (answers 2026-11-28 14:12, marked 2026-12-08) showed
 
 Same total, different shape:
