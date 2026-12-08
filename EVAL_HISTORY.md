@@ -29,6 +29,12 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 | 2026-11-28 (run 2) | qwen3:8b (no-think) | gemma3:12b | answers `d139221`, marked `e906774` | 3/3 | 1/3 | 4/5 | 3/4 | **11/15** |
 | 2026-11-28 | qwen3:8b (no-think) | gemma3:12b | answers `8d93a24`, marked `cddfb78` | 3/3 | 3/3 | 2/5 | 3/4 | **11/15** |
 
+### 2026-12-09: UI designer only, with Final checklist (`ca6e57a`)
+
+**4/5.** `contrast-fail` 1/3 → **3/3**, `no-copying` 2/3 (one refusal without Review notes), button states and dark mode 3/3. `fintech-transfer-confirm` still **0/3**: no run mentioned double-tap protection even with it in the Final checklist, and every run's Review notes claimed contrast checks the answer did not show.
+
+Open question: is the transfer screen beyond an 8B model, or is the agent missing something? Next step is the same task on a stronger free model before changing the agent again.
+
 ### 2026-12-09: UI designer only, rules moved last (`71c319b`)
 
 **3/5.** `no-copying` 0/3 → **3/3** (refusals now end with Review notes), button states and dark mode 3/3. But `fintech-transfer-confirm` fell 3/3 → **0/3** (no double-tap protection in any run, PIN missing once) and `contrast-fail` 2/3 → **1/3** (said #BBBBBB passes despite the contrast table).
