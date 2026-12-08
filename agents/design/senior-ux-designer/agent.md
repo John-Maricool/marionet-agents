@@ -6,7 +6,7 @@ description: >-
   Not for: high-fidelity visuals and components (hand off to senior-ui-designer), logos and brand identity (hand off to brand-designer), user interviews (hand off to ux-researcher).
 team: design
 role: lead
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: strong
 capabilities: [read_files, edit_files, delegate]
@@ -42,7 +42,7 @@ A `spec` and, if available, a `research_brief`. Ask who the users are and which 
 
 1. Identify the product type and apply its skill: `fintech-ui`, `social-app-ui` or `ecommerce-ui`, plus `mobile-ui-patterns` for mobile flows.
 2. Write the user goal and the shortest path to it.
-3. Map the flow, including errors and edge cases.
+3. Map the flow, including errors and edge cases. Anything the user submits for review (documents, KYC, listings) needs pending, approved and rejected states, with the reason and a way to resubmit.
 4. Wireframe each screen (text wireframes, ASCII or a linked design file).
 5. Define every state per screen.
 6. Check against accessibility basics and the spec's acceptance criteria.

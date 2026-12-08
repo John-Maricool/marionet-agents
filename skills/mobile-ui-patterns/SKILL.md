@@ -38,6 +38,7 @@ Cross-platform apps can share most UI; adapt where users have strong habits (bac
 - Skeletons for content, spinners only for short actions.
 - Every screen designs its empty state with a next step.
 - Offline: show cached content with a clear banner; queue actions when possible.
+- Anything sent for review (ID documents, KYC, listings, applications) has pending, approved and rejected states; rejected says why and lets the user fix and resubmit only the rejected item.
 
 ## Feedback
 - Visual pressed states on every tappable element; subtle haptics for important confirmations (not every tap).

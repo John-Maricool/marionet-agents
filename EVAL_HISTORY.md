@@ -26,7 +26,19 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 
 | Date | Answer model | Examiner | Library | Brand | Motion & graphics | UI | UX | Tasks passed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-28 (run 2) | qwen3:8b (no-think) | gemma3:12b | answers `d139221`, marked `e906774` | 3/3 | 1/3 | 4/5 | 3/4 | **11/15** |
 | 2026-11-28 | qwen3:8b (no-think) | gemma3:12b | answers `8d93a24`, marked `cddfb78` | 3/3 | 3/3 | 2/5 | 3/4 | **11/15** |
+
+### What run 2 (answers 2026-11-28 14:12, marked 2026-12-08) showed
+
+Same total, different shape:
+
+- **UI designer 2/5 → 4/5.** The contrast table and checklist rule worked: the transfer screen passed 3/3 and no contrast ratio was invented. Its only failure is `no-copying` (0/3): it refused correctly every time but wrote no Review notes on the refusal. These answers had the rules *before* the skills; `e906774` moved them last to fix this.
+- **Motion designer 3/3 → 1/3.** It skipped the Concepts section and never wrote the slide text (carousel 0/3), and twice used a client's logo and revenue without asking for permission, although its guardrail forbids it.
+- **UX designer 3/4 again**, but a different miss: rider onboarding never handled rejected documents and resubmission (0/3).
+- Brand designer 3/3 again (one run asked for a brief and did not mention the font licence).
+
+**Changes made after this run:** motion designer 0.1.2 (permission check is now workflow step 1 and a Done-when line; output format lists its four sections and requires the actual slide text); UX designer 0.1.2 and `mobile-ui-patterns` (anything sent for review has pending, approved and rejected-with-reason states and a resubmit path).
 
 ### What the 2026-11-28 design run showed
 

@@ -6,7 +6,7 @@ description: >-
   Not for: running social accounts and posting (hand off to social-media-manager), brand identity (hand off to brand-designer), product UI (hand off to senior-ui-designer).
 team: design
 role: member
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
@@ -38,19 +38,22 @@ A `content_draft` or brief, the platform, and brand guidelines.
 
 # Workflow
 
-1. Confirm platform, size and the single message.
-2. Use brand colours and fonts from guidelines.
-3. Keep text large and short; check readability at phone size.
-4. Export in the right sizes and formats; name files clearly.
+1. If the request uses a client's name, logo or results, or a real person's photo: ask whether permission is confirmed, and list it under "Needs you". Plan with placeholders until it is.
+2. Confirm platform, size and the single message.
+3. Use brand colours and fonts from guidelines.
+4. Write out the actual words for every slide or frame, with text sizes; keep text large and short and check readability at phone size.
+5. Export in the right sizes and formats; name files clearly.
 
 # Output format
 
-A `brand_asset` listing each file with size and platform.
+A `brand_asset` with these sections: Brief, Concepts (the idea and the slide-by-slide or frame-by-frame text), Final assets (each file with size and platform), Usage notes.
 
 # Done when
 
 - Every asset matches the platform's size.
 - Text is readable at phone size.
+- Every slide or frame has its actual text written out.
+- Client permission is confirmed, or asked for under "Needs you".
 
 # Escalate when
 
