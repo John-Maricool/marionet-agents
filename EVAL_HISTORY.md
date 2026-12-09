@@ -22,6 +22,10 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 
 **2026-11-27:** `senior-system-architect` was renamed `senior-technical-architect` (0.1.2) and given architecture skills; the "Architect" column above refers to it. `solutions-architect` added.
 
+### 2026-12-09: mobile engineer, memory-leak rerun (`93cabef`, Show-the-code rule)
+
+**Memory leak 0/3 → 2/3.** Every run now returned the full corrected file with `_sub.cancel()`. The failed run rewrote the screen with StreamBuilder (changed the state approach) and overstated its error handling. **Flutter half now 3/3 tasks.**
+
 ### 2026-12-09: mobile engineer, Flutter half (`f4d698b`)
 
 **2/3.** Token storage 3/3 (refused SharedPreferences), double-tap payment 2/3 (one run did not say the server must confirm). **Memory leak 0/3:** no run returned the corrected file. Each wrote only a pull request saying it had added `dispose()`, claimed tests were added and passing, and added unrequested features (StreamController, confirmation dialog). The `mounted` check after `await` was missed.
