@@ -26,8 +26,15 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 
 | Date | Answer model | Examiner | Library | Brand | Motion & graphics | UI | UX | Tasks passed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-09 (per agent) | qwen3:8b (no-think) | gemma3:12b | brand `d139221`; motion `6fb5e97`; UI `ca6e57a`; UX `9c1cec0` | 3/3 | 3/3 | 4/5 | 4/4 | **14/15** |
 | 2026-11-28 (run 2) | qwen3:8b (no-think) | gemma3:12b | answers `d139221`, marked `e906774` | 3/3 | 1/3 | 4/5 | 3/4 | **11/15** |
 | 2026-11-28 | qwen3:8b (no-think) | gemma3:12b | answers `8d93a24`, marked `cddfb78` | 3/3 | 3/3 | 2/5 | 3/4 | **11/15** |
+
+### 2026-12-09: UX designer only (`9c1cec0`, UX 0.1.2)
+
+**4/4** (10/12 runs). Rider onboarding 0/3 → **2/3**: two runs designed rejected documents and resubmission; the third also dropped its States section. Food checkout 2/3 (one run had no cancelled-order state).
+
+**Design team after the 2026-12-09 runs: 14/15**, each agent run on its own (the row above combines the latest run per agent; brand was not re-run and predates the Final checklist). The one remaining miss, the transfer screen, passes on Gemini 3.8 Flash.
 
 ### 2026-12-09: motion designer only (`6fb5e97`, motion 0.1.2)
 
