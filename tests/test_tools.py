@@ -191,6 +191,15 @@ def test_inlined_prompt_puts_rules_after_skills():
     assert text.index("# Output documents") > text.index("# Rules for every agent")
 
 
+def test_code_agents_must_show_code_but_others_do_not():
+    from library import load_library
+    from convert import shared_rules
+    lib = load_library()
+    by = {a.name: a for a in lib.agents}
+    assert "Show the code" in shared_rules(lib, by["senior-mobile-engineer"])
+    assert "Show the code" not in shared_rules(lib, by["senior-ui-designer"])
+
+
 def test_inlined_prompt_gathers_skill_checklists_before_rules():
     from library import load_library
     from convert import system_prompt

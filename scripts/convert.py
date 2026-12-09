@@ -50,6 +50,11 @@ def shared_rules(lib: Library, a: Agent) -> str:
         lines.append("- **Approval.** Anything that goes to production, goes public, is sent to people, spends money "
                      "or is signed needs human approval. Prepare it, and under \"Needs you\" in your Review notes "
                      "write: \"Waiting for your approval. Nothing has been done yet.\"")
+    if "pull_request" in (a.meta.get("outputs") or []):
+        lines.append("- **Show the code.** When you write or change code and cannot edit the files yourself, put each "
+                     "changed file in full in a code block labelled with its path (for example ```dart file:lib/main.dart) "
+                     "before the pull_request. A pull request that only describes a change is not a fix. Change only what "
+                     "the task needs. Tests and How to verify say what to run; never say tests or the analyzer passed.")
     lines += ["- **Check before you finish.** Re-read the request and your \"Done when\" list, and go through the "
               "checklist of every skill you used (the Final checklist, when there is one). Fix anything missing or wrong before you reply.",
               "- **End with Review notes.** Finish every answer, including short handoffs and refusals, with a `## Review notes` section of three short bullets: "

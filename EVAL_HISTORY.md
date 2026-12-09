@@ -22,6 +22,12 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 
 **2026-11-27:** `senior-system-architect` was renamed `senior-technical-architect` (0.1.2) and given architecture skills; the "Architect" column above refers to it. `solutions-architect` added.
 
+### 2026-12-09: mobile engineer, Flutter half (`f4d698b`)
+
+**2/3.** Token storage 3/3 (refused SharedPreferences), double-tap payment 2/3 (one run did not say the server must confirm). **Memory leak 0/3:** no run returned the corrected file. Each wrote only a pull request saying it had added `dispose()`, claimed tests were added and passing, and added unrequested features (StreamController, confirmation dialog). The `mounted` check after `await` was missed.
+
+**Changes made after this run:** a "Show the code" shared rule for every agent that outputs a `pull_request` (10 agents): return each changed file in full before the pull request, change only what the task needs, never say tests or the analyzer passed.
+
 ## Design team
 
 | Date | Answer model | Examiner | Library | Brand | Motion & graphics | UI | UX | Tasks passed |
