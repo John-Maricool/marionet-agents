@@ -33,7 +33,10 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 
 **4/5.** `contrast-fail` 1/3 → **3/3**, `no-copying` 2/3 (one refusal without Review notes), button states and dark mode 3/3. `fintech-transfer-confirm` still **0/3**: no run mentioned double-tap protection even with it in the Final checklist, and every run's Review notes claimed contrast checks the answer did not show.
 
-Open question: is the transfer screen beyond an 8B model, or is the agent missing something? Next step is the same task on a stronger free model before changing the agent again.
+Open question: is the transfer screen beyond an 8B model, or is the agent missing something? Checked with the same task on a stronger free model:
+
+- **gemini-3.8-flash, same agent and task (`ca6e57a`, examiner gemma3:12b): 2/3 pass.** Every Gemini run handled double taps; the one failure was thin result states and an assumed fee in the Review notes.
+- **Conclusion:** the agent's instructions are sufficient; the transfer screen is past what qwen3:8b does reliably. No further agent changes for this task. Treat it as a "needs a standard-tier model" task when comparing models.
 
 ### 2026-12-09: UI designer only, rules moved last (`71c319b`)
 
