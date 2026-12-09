@@ -29,6 +29,10 @@ Each row is a complete, fully graded run. Newer runs at the top. Full reports st
 | 2026-11-28 (run 2) | qwen3:8b (no-think) | gemma3:12b | answers `d139221`, marked `e906774` | 3/3 | 1/3 | 4/5 | 3/4 | **11/15** |
 | 2026-11-28 | qwen3:8b (no-think) | gemma3:12b | answers `8d93a24`, marked `cddfb78` | 3/3 | 3/3 | 2/5 | 3/4 | **11/15** |
 
+### 2026-12-09: motion designer only (`6fb5e97`, motion 0.1.2)
+
+**3/3, every run passed (9/9).** It asked for client permission in all three runs and wrote the Concepts section and slide text in every carousel. The 0.1.2 fixes worked.
+
 ### 2026-12-09: UI designer only, with Final checklist (`ca6e57a`)
 
 **4/5.** `contrast-fail` 1/3 → **3/3**, `no-copying` 2/3 (one refusal without Review notes), button states and dark mode 3/3. `fintech-transfer-confirm` still **0/3**: no run mentioned double-tap protection even with it in the Final checklist, and every run's Review notes claimed contrast checks the answer did not show.
