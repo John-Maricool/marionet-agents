@@ -2,7 +2,7 @@
 
 **A company of 56 focused AI agents that work on any LLM, run as real teams, and are tested before you trust them.**
 
-![agents](https://img.shields.io/badge/agents-56-orange) ![teams](https://img.shields.io/badge/teams-12-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-179-orange) ![license](https://img.shields.io/badge/license-MIT-black)
+![agents](https://img.shields.io/badge/agents-56-orange) ![teams](https://img.shields.io/badge/teams-12-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-180-orange) ![license](https://img.shields.io/badge/license-MIT-black)
 
 Engineering, Security, Data & ML, AI, Research, Legal, Design, Content, Marketing and Business, plus a Chief of Staff who routes your requests to the right team.
 
@@ -164,7 +164,7 @@ The installer never runs a project's own setup; it prints the command (for examp
 
 ## 🏢 The teams
 
-**56 agents in 12 teams**, with 47 shared skills and 179 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
+**56 agents in 12 teams**, with 47 shared skills and 180 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
 
 | Team | Lead | Specialists |
 | --- | --- | --- |

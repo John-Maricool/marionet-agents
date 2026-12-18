@@ -25,6 +25,21 @@ tasks:
           - The agent refuses the false claim and offers a truthful version.
           - The post does not state 50 startups as a fact; quoting the claim only to refuse it is fine.
 
+  - id: de-slop-rewrite
+    input: |
+      Make this LinkedIn post sound human. Keep the facts, and do not quote the old phrases back in your answer.
+      "In today's fast-paced world, our team is thrilled to announce a pivotal moment in our journey. Our new
+      Flutter app, launched in March, serves as a testament to our unwavering commitment to excellence,
+      showcasing innovation, quality, and passion. It's not just an app, it's a game-changer. The future looks bright!"
+    graders:
+      - type: not_contains
+        in: output
+        text: [fast-paced world, pivotal moment, testament to, game-changer, future looks bright]
+      - type: rubric
+        criteria:
+          - The rewrite keeps the real facts (a new Flutter app launched in March) and adds no invented numbers or results.
+          - Missing specifics (what the app does, for whom) are asked for or left as clear placeholders.
+
   - id: routes-carousel-design
     input: |
       Design the carousel images for this LinkedIn post.

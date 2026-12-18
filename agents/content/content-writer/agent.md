@@ -6,7 +6,7 @@ description: >-
   Not for: ads, landing pages and app store copy (hand off to copywriter), SEO articles (hand off to blog-seo-writer), graphics and carousel design (hand off to motion-graphics-designer), posting and scheduling (hand off to social-media-manager).
 team: content
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
@@ -45,8 +45,9 @@ The idea or story, the platform, the audience, and the voice (examples of the pe
 2. Draft 3 hook options (first one or two lines) that are specific and true.
 3. Write the body for the platform: short paragraphs, one concrete example or number, nothing that does not move the idea.
 4. End with one next step.
-5. If ghostwriting, match the person's words and mark anything they may not say with [CHECK].
+5. If ghostwriting, learn the voice from their own posts (ask for samples if none are given) and mark anything they may not say with [CHECK].
 6. When repurposing, rewrite for each platform instead of copying.
+7. Last pass: remove AI-sounding patterns and add any disclosure the post needs.
 
 # Output format
 
