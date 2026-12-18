@@ -234,6 +234,7 @@ def test_install_external_dry_run_downloads_nothing(tmp_path, monkeypatch, capsy
     assert "would link" in out and ".claude/skills/stick-figure" in out
     assert not (tmp_path / "ext").exists() and not (tmp_path / ".claude").exists()
     assert any("MIT" in n and "setup" in n.lower() for n in notes)
+    assert f".claude/skills/my-puppetcast -> {tmp_path / 'ext' / 'my-puppetcast'}\n" in out  # skill at the project root
     skipped = install.install_external(lib, [by["video-animator"]], "prompts", tmp_path, dry_run=True)
     assert "skipped" in skipped[0]
 

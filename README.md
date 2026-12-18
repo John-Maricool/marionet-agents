@@ -2,7 +2,7 @@
 
 **A company of 56 focused AI agents that work on any LLM, run as real teams, and are tested before you trust them.**
 
-![agents](https://img.shields.io/badge/agents-56-orange) ![teams](https://img.shields.io/badge/teams-12-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-180-orange) ![license](https://img.shields.io/badge/license-MIT-black)
+![agents](https://img.shields.io/badge/agents-56-orange) ![teams](https://img.shields.io/badge/teams-12-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-182-orange) ![license](https://img.shields.io/badge/license-MIT-black)
 
 Engineering, Security, Data & ML, AI, Research, Legal, Design, Content, Marketing and Business, plus a Chief of Staff who routes your requests to the right team.
 
@@ -157,6 +157,8 @@ python scripts/install.py --tool claude-code --team video,design --external
 | [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | MIT | stick-figure, kurzgesagt, vox, graph, breakdown, map-route, minimalistic-graphics | video animator, motion & graphics designer |
 | [Remotion skills](https://github.com/remotion-dev/skills) | Remotion License (free up to 3 people) | create, captions, multimedia, render | video animator, video editor |
 | [Anthropic skills](https://github.com/anthropics/skills) | Apache-2.0 | canvas-design, theme-factory | brand designer, motion & graphics designer |
+| [my-puppetcast](https://github.com/John-Maricool/marionet-puppetcast) | MIT | my-puppetcast: 2D cartoon story videos with acting, lip-synced characters | video animator |
+| [inference.sh skills](https://github.com/inference-sh/skills) | MIT (models are a paid service) | ai-video-generation: Veo, Kling, Seedance and other text and image-to-video models | video animator |
 
 The installer never runs a project's own setup; it prints the command (for example `bash kit/setup.sh` for the animation skills, which need ffmpeg, Node.js and Python). Without these skills the agents still work and hand you a plan instead of a rendered file. Check each project's licence fits your use: Remotion, for example, needs a paid licence for companies above 3 people.
 
@@ -164,7 +166,7 @@ The installer never runs a project's own setup; it prints the command (for examp
 
 ## 🏢 The teams
 
-**56 agents in 12 teams**, with 47 shared skills and 180 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
+**56 agents in 12 teams**, with 47 shared skills and 182 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
 
 | Team | Lead | Specialists |
 | --- | --- | --- |

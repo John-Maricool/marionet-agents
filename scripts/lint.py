@@ -52,6 +52,9 @@ def main() -> int:
     for sk, info in ext_skills.items():
         if (info or {}).get("source") not in ext_sources:
             errors.append(f"external-skills.yaml: skill '{sk}' has unknown source '{(info or {}).get('source')}'")
+        d = str((info or {}).get("dir", ""))
+        if d and (d.startswith("/") or ".." in d.split("/")):
+            errors.append(f"external-skills.yaml: skill '{sk}' dir must be a path inside the project")
         if sk in lib.skills:
             errors.append(f"external-skills.yaml: skill '{sk}' has the same name as skills/{sk}")
 

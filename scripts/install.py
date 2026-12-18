@@ -79,8 +79,10 @@ def install_external(lib, agents, tool: str, dest: Path, dry_run: bool) -> list[
     for sid, names in plan.items():
         src = sources[sid]
         root = fetch_source(sid, src, dry_run)
+        reg = lib.external["skills"]
         for name in names:
-            folder = root / src["path"] / name
+            sub_dir = reg[name].get("dir")
+            folder = (root / sub_dir) if sub_dir else (root / src["path"] / name)
             target = skills_dir / name
             if dry_run:
                 print(f"would link {target} -> {folder}")

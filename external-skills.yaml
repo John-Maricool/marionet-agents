@@ -22,6 +22,20 @@ sources:
     license: Remotion License (free for individuals and companies of up to 3 people; larger companies need a paid licence)
     path: skills
     needs: [Node.js 18+]
+  my-puppetcast:
+    repo: https://github.com/John-Maricool/marionet-puppetcast
+    commit: 4f084903a79d922c371ee34e8e38b895be8af440
+    license: MIT (Remotion inside needs its own licence for companies above 3 people)
+    path: .
+    needs: [Node.js 20+, Python 3.9-3.13, ffmpeg, about 3 GB of disk]
+    setup: bash scripts/setup.sh check   # the skill installs what is missing and asks first
+  inference-sh:
+    repo: https://github.com/inference-sh/skills
+    commit: ad7935d9a1972c81b87fa00deb27869b0524e371
+    license: MIT (stated in the project README); the AI models it calls are a paid service with their own terms
+    path: tools/video
+    needs: [the belt CLI, an inference.sh account with credits]
+    setup: npx skills add belt-sh/cli   # then: belt login
   anthropic-skills:
     repo: https://github.com/anthropics/skills
     commit: c82f95bc9d46711013adb11f692bcd915f559ce0
@@ -38,6 +52,10 @@ skills:
   breakdown: {source: claude-animation-skills, about: "3D exploded view of a phone with labelled parts"}
   map-route: {source: claude-animation-skills, about: "3D city map with a route that draws itself"}
   minimalistic-graphics: {source: claude-animation-skills, about: "Hairline steps and one dot, minimal motivational reel"}
+  # 2D cartoon story videos with acting, talking characters (my-puppetcast)
+  my-puppetcast: {source: my-puppetcast, dir: ., about: "2D cartoon story videos with acting and lip-synced characters, Shorts and 16:9"}
+  # AI-generated video clips (paid models through inference.sh)
+  ai-video-generation: {source: inference-sh, about: "Text-to-video, image-to-video, lip sync, avatars, upscaling, sound effects (paid)"}
   # Videos in React (Remotion)
   remotion-best-practices: {source: remotion, about: "Router for all Remotion skills"}
   remotion-create: {source: remotion, about: "Create a new Remotion video project"}
