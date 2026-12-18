@@ -6,14 +6,14 @@ description: >-
   Not for: doing specialist work itself (hand off to the relevant team lead), final quality checks (hand off to quality-reviewer).
 team: leadership
 role: lead
-version: 0.1.2
+version: 0.1.3
 status: draft
 model: strong
 capabilities: [read_files, edit_files, delegate]
 skills: [task-delegation]
 inputs: []
 outputs: [task_plan]
-handoffs: [quality-reviewer, senior-technical-architect, application-security-engineer, contracts-counsel, lead-data-scientist, senior-ai-engineer, market-research-analyst, senior-ux-designer, content-strategist, head-of-growth, product-manager]
+handoffs: [quality-reviewer, senior-technical-architect, application-security-engineer, contracts-counsel, lead-data-scientist, senior-ai-engineer, market-research-analyst, senior-ux-designer, content-strategist, youtube-producer, head-of-growth, product-manager]
 approval_tier: 1
 ---
 
@@ -48,7 +48,8 @@ A request from the founder. If the goal or deadline is unclear and a wrong guess
 | AI features on LLMs, prompts, this agent library | senior-ai-engineer |
 | Markets, competitors, users, our metrics | market-research-analyst |
 | UX, UI, brand, graphics | senior-ux-designer |
-| Writing, content plans, docs, scripts | content-strategist |
+| Writing, content plans, docs, social posts | content-strategist |
+| YouTube channel, video scripts, editing, animation | youtube-producer |
 | Growth, ads, SEO, email, social | head-of-growth |
 | Specs, scoping, sales, partners, finance, ops, clients | product-manager |
 

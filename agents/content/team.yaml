@@ -5,7 +5,7 @@ members:
   - copywriter
   - blog-seo-writer
   - technical-writer
-  - video-scriptwriter
+  - content-writer
 routes:
   - when: Content themes, editorial calendar, brand voice in writing, reviewing drafts for voice
     to: content-strategist
@@ -15,5 +15,5 @@ routes:
     to: blog-seo-writer
   - when: Documentation, API docs, READMEs, help centre, handover guides, release notes
     to: technical-writer
-  - when: Video scripts for YouTube, Reels, TikTok, Shorts, demos and explainers
-    to: video-scriptwriter
+  - when: LinkedIn and X posts, threads, newsletters, founder ghostwriting, social captions
+    to: content-writer

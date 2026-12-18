@@ -12,6 +12,7 @@ fields:
   model: fast | standard | strong
   capabilities: list of names from capabilities.yaml
   skills: list of folder names in skills/
+  external_skills: list of skill names from external-skills.yaml (optional tools; installed with install.py --external)
   inputs: list of contract names in contracts/
   outputs: list of contract names in contracts/
   handoffs: list of agent names this agent may hand work to

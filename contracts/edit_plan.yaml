@@ -1,0 +1,4 @@
+name: edit_plan
+description: How raw footage becomes the finished video.
+format: markdown
+required_sections: [Source, Story, Edit decisions, Captions and audio, Export]

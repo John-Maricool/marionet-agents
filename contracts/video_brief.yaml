@@ -1,0 +1,4 @@
+name: video_brief
+description: Plan for one YouTube video or Short, from idea to publishing.
+format: markdown
+required_sections: [Idea, Audience, Packaging, Structure, Production, Publishing]

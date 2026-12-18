@@ -1,0 +1,4 @@
+name: animation_plan
+description: Plan for an animated video, from style to delivery.
+format: markdown
+required_sections: [Brief, Style, Storyboard, Production, Delivery]

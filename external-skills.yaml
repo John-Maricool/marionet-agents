@@ -1,0 +1,50 @@
+# Skills from other open-source projects that some agents can use when they run in a tool with a
+# terminal (Claude Code, Cursor, Gemini CLI, Codex). They are NOT copied into this repo: the installer
+# downloads each project at the pinned commit, with its own licence, only when you ask for it:
+#
+#   python scripts/install.py --tool claude-code --team video --external
+#
+# The installer never runs a project's setup script; it prints the command for you to run.
+# Agents name the skills they can use in their `external_skills` field. Without them installed,
+# the agent still works and delivers a plan instead of a rendered file.
+
+sources:
+  claude-animation-skills:
+    repo: https://github.com/artemnovitckii/claude-animation-skills
+    commit: e225238a715e5533c0c8f1579eb159a2b849760a
+    license: MIT
+    path: skills
+    needs: [ffmpeg, Node.js 18+, Python 3.9+]
+    setup: bash kit/setup.sh   # add --voice for the free voiceover and word timings (about 1 GB)
+  remotion:
+    repo: https://github.com/remotion-dev/skills
+    commit: 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a
+    license: Remotion License (free for individuals and companies of up to 3 people; larger companies need a paid licence)
+    path: skills
+    needs: [Node.js 18+]
+  anthropic-skills:
+    repo: https://github.com/anthropics/skills
+    commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+    license: Apache-2.0
+    path: skills
+    needs: [Python 3]
+
+skills:
+  # Animated reels rendered on your computer (claude-animation-skills)
+  stick-figure: {source: claude-animation-skills, about: "Stick-figure explainer reel with voiceover, captions and sound"}
+  kurzgesagt: {source: claude-animation-skills, about: "Flat-vector space explainer shot"}
+  vox: {source: claude-animation-skills, about: "Paper-collage explainer shot with map, yarn and highlighter"}
+  graph: {source: claude-animation-skills, about: "Line graph that draws itself with a counting number"}
+  breakdown: {source: claude-animation-skills, about: "3D exploded view of a phone with labelled parts"}
+  map-route: {source: claude-animation-skills, about: "3D city map with a route that draws itself"}
+  minimalistic-graphics: {source: claude-animation-skills, about: "Hairline steps and one dot, minimal motivational reel"}
+  # Videos in React (Remotion)
+  remotion-best-practices: {source: remotion, about: "Router for all Remotion skills"}
+  remotion-create: {source: remotion, about: "Create a new Remotion video project"}
+  remotion-captions: {source: remotion, about: "Transcribe, display and animate captions"}
+  remotion-multimedia: {source: remotion, about: "Read, cut and convert audio and video files"}
+  remotion-render: {source: remotion, about: "Export a video, still or editable timeline"}
+  # Visual design (Anthropic)
+  canvas-design: {source: anthropic-skills, about: "Original posters and visual art as PNG or PDF"}
+  theme-factory: {source: anthropic-skills, about: "Colour and font themes applied to decks, docs and pages"}
+  algorithmic-art: {source: anthropic-skills, about: "Generative art in p5.js"}

@@ -209,3 +209,39 @@ def test_inlined_prompt_gathers_skill_checklists_before_rules():
     final = text.index("# Final checklist")
     assert text.rindex("<!-- skill:") < final < text.index("# Rules for every agent")
     assert "double tap" in text[final:text.index("# Rules for every agent")]
+
+
+def test_external_plan_groups_skills_by_source():
+    from library import load_library
+    from install import external_plan
+    lib = load_library()
+    by = {a.name: a for a in lib.agents}
+    plan = external_plan(lib, [by["video-animator"], by["brand-designer"]])
+    assert "stick-figure" in plan["claude-animation-skills"]
+    assert "canvas-design" in plan["anthropic-skills"]
+    assert external_plan(lib, [by["senior-backend-engineer"]]) == {}
+
+
+def test_install_external_dry_run_downloads_nothing(tmp_path, monkeypatch, capsys):
+    import install
+    from library import load_library
+    monkeypatch.setattr(install, "EXTERNAL_HOME", tmp_path / "ext")
+    lib = load_library()
+    by = {a.name: a for a in lib.agents}
+    notes = install.install_external(lib, [by["video-animator"]], "claude-code", tmp_path, dry_run=True)
+    out = capsys.readouterr().out
+    assert "would download https://github.com/artemnovitckii/claude-animation-skills" in out
+    assert "would link" in out and ".claude/skills/stick-figure" in out
+    assert not (tmp_path / "ext").exists() and not (tmp_path / ".claude").exists()
+    assert any("MIT" in n and "setup" in n.lower() for n in notes)
+    skipped = install.install_external(lib, [by["video-animator"]], "prompts", tmp_path, dry_run=True)
+    assert "skipped" in skipped[0]
+
+
+def test_tool_skills_rule_only_for_agents_with_external_skills():
+    from library import load_library
+    from convert import shared_rules
+    lib = load_library()
+    by = {a.name: a for a in lib.agents}
+    assert "`stick-figure`" in shared_rules(lib, by["video-animator"])
+    assert "Tool skills" not in shared_rules(lib, by["copywriter"])

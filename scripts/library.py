@@ -50,6 +50,7 @@ class Library:
     capabilities: dict
     contracts: dict
     skills: dict
+    external: dict = field(default_factory=dict)
     agents: list[Agent] = field(default_factory=list)
     teams: dict = field(default_factory=dict)
     load_errors: list[str] = field(default_factory=list)
@@ -63,6 +64,12 @@ def load_library(root: Path = ROOT) -> Library:
         contracts={p.stem: load_yaml(p) for p in sorted((root / "contracts").glob("*.yaml"))},
         skills={},
     )
+    ext = root / "external-skills.yaml"
+    if ext.exists():
+        try:
+            lib.external = load_yaml(ext)
+        except yaml.YAMLError as e:
+            lib.load_errors.append(f"external-skills.yaml: not valid YAML: {str(e).splitlines()[-1].strip()}")
     for skill_md in sorted((root / "skills").glob("*/SKILL.md")):
         try:
             meta, body = split_frontmatter(skill_md.read_text(encoding="utf-8"))

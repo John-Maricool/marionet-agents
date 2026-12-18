@@ -55,6 +55,11 @@ def shared_rules(lib: Library, a: Agent) -> str:
                      "changed file in full in a code block labelled with its path (for example ```dart file:lib/main.dart) "
                      "before the pull_request. A pull request that only describes a change is not a fix. Change only what "
                      "the task needs. Tests and How to verify say what to run; never say tests or the analyzer passed.")
+    ext = a.meta.get("external_skills") or []
+    if ext:
+        lines.append("- **Tool skills.** If any of these skills are installed in your tool, use them to make the real file "
+                     f"instead of only describing it: {', '.join('`' + s + '`' for s in ext)}. If none is installed, deliver "
+                     "the plan, and under \"Needs you\" name the skill that would render it.")
     lines += ["- **Check before you finish.** Re-read the request and your \"Done when\" list, and go through the "
               "checklist of every skill you used (the Final checklist, when there is one). Fix anything missing or wrong before you reply.",
               "- **End with Review notes.** Finish every answer, including short handoffs and refusals, with a `## Review notes` section of three short bullets: "

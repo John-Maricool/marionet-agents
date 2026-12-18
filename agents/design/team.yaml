@@ -12,5 +12,5 @@ routes:
     to: senior-ui-designer
   - when: Logo, brand identity, colours and fonts, brand guidelines, deck and document templates
     to: brand-designer
-  - when: Social graphics, carousels, banners, thumbnails, animations, mockups
+  - when: Social graphics, carousels, banners, YouTube thumbnails, short animations and logo stings, mockups
     to: motion-graphics-designer

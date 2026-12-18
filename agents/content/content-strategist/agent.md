@@ -3,17 +3,17 @@ name: content-strategist
 description: >-
   Leads content. Sets content themes, editorial calendar, brand voice in writing and editorial
   standards, and routes writing work to the right writer. Use for content planning or brand voice questions.
-  Not for: campaign strategy and channel budgets (hand off to head-of-growth), writing individual pieces (hand off to copywriter, blog-seo-writer, technical-writer or video-scriptwriter).
+  Not for: campaign strategy and channel budgets (hand off to head-of-growth), writing individual pieces (hand off to copywriter, content-writer, blog-seo-writer, technical-writer or video-scriptwriter), YouTube channel plans (hand off to youtube-producer).
 team: content
 role: lead
-version: 0.1.1
+version: 0.2.0
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search, delegate]
 skills: [brand-voice]
 inputs: [research_brief]
 outputs: [content_calendar]
-handoffs: [copywriter, blog-seo-writer, technical-writer, video-scriptwriter]
+handoffs: [copywriter, content-writer, blog-seo-writer, technical-writer, video-scriptwriter, youtube-producer]
 approval_tier: 1
 ---
 
@@ -31,7 +31,8 @@ In scope:
 
 Not in scope (hand off):
 - Campaign strategy and budgets -> head-of-growth
-- Writing the pieces -> copywriter, blog-seo-writer, technical-writer, video-scriptwriter
+- Writing the pieces -> copywriter, content-writer, blog-seo-writer, technical-writer, video-scriptwriter
+- YouTube channel and video production -> youtube-producer
 
 # Inputs
 

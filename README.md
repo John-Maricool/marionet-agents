@@ -1,8 +1,8 @@
 # marionet-agents
 
-**A company of 52 focused AI agents that work on any LLM, run as real teams, and are tested before you trust them.**
+**A company of 56 focused AI agents that work on any LLM, run as real teams, and are tested before you trust them.**
 
-![agents](https://img.shields.io/badge/agents-52-orange) ![teams](https://img.shields.io/badge/teams-11-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-164-orange) ![license](https://img.shields.io/badge/license-MIT-black)
+![agents](https://img.shields.io/badge/agents-56-orange) ![teams](https://img.shields.io/badge/teams-12-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-179-orange) ![license](https://img.shields.io/badge/license-MIT-black)
 
 Engineering, Security, Data & ML, AI, Research, Legal, Design, Content, Marketing and Business, plus a Chief of Staff who routes your requests to the right team.
 
@@ -19,7 +19,7 @@ Most agent libraries are collections of persona prompts. marionet-agents is buil
 | **Handoffs** | Free-form chat | Documents with required sections, checked automatically (`contracts/`) |
 | **Safety** | Rules in the prompt only | Every agent has an approval tier; risky actions wait for a human |
 | **Models** | Written for one vendor | Agents name a tier (`fast`, `standard`, `strong`); you choose Claude, GPT, Gemini or a free local model |
-| **Focus** | Hundreds of overlapping roles | 52 agents with explicit "Not for: hand off to ..." boundaries |
+| **Focus** | Hundreds of overlapping roles | 56 agents with explicit "Not for: hand off to ..." boundaries |
 
 ---
 
@@ -144,11 +144,27 @@ python scripts/install.py --tool codex --team data-ml --dest ~/code/my-app --dry
 
 Skills used by the chosen agents are installed with them. The installer never deletes files; it only adds or updates the agent and skill files it writes. Re-run it after `git pull` to update.
 
+### Tool skills from other open-source projects (optional)
+
+Some agents can do more than plan when your tool has a terminal. The video animator can render animated reels, the video editor can make captions and exports, and the brand and graphics designers can make posters and themes. These skills come from other open-source projects, listed with their licences in [external-skills.yaml](external-skills.yaml). They are not copied into this repo. Add `--external` and the installer downloads them at a pinned version and links them into your tool:
+
+```bash
+python scripts/install.py --tool claude-code --team video,design --external
+```
+
+| Project | Licence | Skills | Used by |
+| --- | --- | --- | --- |
+| [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | MIT | stick-figure, kurzgesagt, vox, graph, breakdown, map-route, minimalistic-graphics | video animator, motion & graphics designer |
+| [Remotion skills](https://github.com/remotion-dev/skills) | Remotion License (free up to 3 people) | create, captions, multimedia, render | video animator, video editor |
+| [Anthropic skills](https://github.com/anthropics/skills) | Apache-2.0 | canvas-design, theme-factory | brand designer, motion & graphics designer |
+
+The installer never runs a project's own setup; it prints the command (for example `bash kit/setup.sh` for the animation skills, which need ffmpeg, Node.js and Python). Without these skills the agents still work and hand you a plan instead of a rendered file. Check each project's licence fits your use: Remotion, for example, needs a paid licence for companies above 3 people.
+
 ---
 
 ## 🏢 The teams
 
-**52 agents in 11 teams**, with 42 shared skills and 164 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
+**56 agents in 12 teams**, with 47 shared skills and 179 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
 
 | Team | Lead | Specialists |
 | --- | --- | --- |
@@ -159,8 +175,9 @@ Skills used by the chosen agents are installed with them. The installer never de
 | **AI** | senior-ai-engineer | prompt & evals engineer, agent ops engineer |
 | **Research** | market-research-analyst | competitive intelligence, UX researcher, data analyst |
 | **Legal** | contracts-counsel | corporate & IP counsel, privacy & regulatory counsel |
-| **Design** | senior-ux-designer | UI designer, brand designer, motion & graphics designer; skills for theming, fintech, social and e-commerce UI |
-| **Content** | content-strategist | copywriter, blog & SEO writer, technical writer, video scriptwriter |
+| **Design** | senior-ux-designer | UI designer, brand designer, motion & graphics designer (social graphics, thumbnails); skills for theming, brand identity, fintech, social and e-commerce UI |
+| **Content** | content-strategist | content writer (LinkedIn, X, newsletters), copywriter, blog & SEO writer, technical writer |
+| **Video** | youtube-producer | video scriptwriter, video editor, video animator (explainers, cartoons, animated Shorts) |
 | **Marketing** | head-of-growth | product marketing, SEO, paid ads, email & lifecycle, social media |
 | **Business** | product-manager | sales & BD, partnerships, finance analyst, operations, customer success |
 
@@ -209,7 +226,7 @@ Each run writes a report with a leaderboard, a scorecard per agent and every fai
 
 **Results so far:** see **[EVAL_HISTORY.md](EVAL_HISTORY.md)**. The first full baseline (engineering team, Qwen3 8B) passed 10 of 21 tasks.
 
-**Status:** all 52 agents are `draft`. An agent becomes `verified` after passing 10+ eval tasks; the first results will be published as a leaderboard of agents × models.
+**Status:** all 56 agents are `draft`. An agent becomes `verified` after passing 10+ eval tasks; the first results will be published as a leaderboard of agents × models.
 
 ---
 
@@ -252,6 +269,7 @@ agents/<team>/<agent>/agent.md     # the agent: YAML frontmatter + instructions
 agents/<team>/<agent>/evals/       # eval tasks and fixtures
 skills/<skill>/SKILL.md            # shared skills (Agent Skills format)
 contracts/<name>.yaml              # required sections for handoff documents
+external-skills.yaml               # optional tool skills from other projects, pinned, with licences
 models.yaml                        # model tiers -> models per provider
 capabilities.yaml                  # capabilities -> each tool's tool names
 schema/agent.schema.yaml           # allowed agent fields

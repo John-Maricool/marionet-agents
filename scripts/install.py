@@ -8,12 +8,18 @@ Examples:
   python scripts/install.py --tool gemini-cli --agent senior-mobile-engineer,senior-backend-engineer
   python scripts/install.py --tool prompts --dest ~/marionet-prompts  # plain system prompts for any chat app or API
   python scripts/install.py --tool codex --team engineering --dry-run
+  python scripts/install.py --tool claude-code --team video --external   # also download the agents' tool skills
 
 Install never deletes files. It adds or overwrites only the agent and skill files it writes.
+With --external it also downloads the open-source projects listed in external-skills.yaml at their pinned
+commits into ~/.marionet/external and links the needed skills into your tool. It never runs their setup.
 """
 from __future__ import annotations
 
 import argparse
+import os
+import shutil
+import subprocess
 import sys
 import tempfile
 from dataclasses import replace
@@ -23,6 +29,81 @@ from convert import TARGETS
 from library import load_library
 
 GLOBAL_OK = {"claude-code", "cursor", "gemini-cli", "codex"}
+SKILL_DIRS = {"claude-code": ".claude/skills", "cursor": ".agents/skills", "gemini-cli": ".agents/skills",
+              "codex": ".agents/skills"}
+EXTERNAL_HOME = Path(os.environ.get("MARIONET_EXTERNAL_HOME", Path.home() / ".marionet" / "external"))
+
+
+def external_plan(lib, agents) -> dict[str, list[str]]:
+    """Which external skills the chosen agents use, grouped by source: {source: [skill, ...]}."""
+    reg = lib.external.get("skills") or {}
+    plan: dict[str, list[str]] = {}
+    for a in agents:
+        for s in a.meta.get("external_skills") or []:
+            src = reg[s]["source"]
+            if s not in plan.setdefault(src, []):
+                plan[src].append(s)
+    return plan
+
+
+def fetch_source(sid: str, src: dict, dry_run: bool) -> Path:
+    """Clone the source once into EXTERNAL_HOME and check out the pinned commit."""
+    where = EXTERNAL_HOME / sid
+    if dry_run:
+        print(f"would download {src['repo']} at {src['commit'][:12]} into {where}")
+        return where
+    git = shutil.which("git")
+    if not git:
+        sys.exit("git is needed for --external")
+    if not (where / ".git").exists():
+        where.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([git, "clone", "--quiet", src["repo"], str(where)], check=True)
+    have = subprocess.run([git, "-C", str(where), "cat-file", "-e", src["commit"] + "^{commit}"], capture_output=True)
+    if have.returncode != 0:
+        subprocess.run([git, "-C", str(where), "fetch", "--quiet", "origin"], check=True)
+    subprocess.run([git, "-C", str(where), "-c", "advice.detachedHead=false", "checkout", "--quiet", src["commit"]],
+                   check=True)
+    return where
+
+
+def install_external(lib, agents, tool: str, dest: Path, dry_run: bool) -> list[str]:
+    """Download the external skills the agents use and link them into the tool's skills folder."""
+    notes: list[str] = []
+    if tool not in SKILL_DIRS:
+        return [f"--external skipped: {tool} has no skills folder (tool skills need Claude Code, Cursor, Gemini CLI or Codex)"]
+    plan = external_plan(lib, agents)
+    if not plan:
+        return ["--external: the chosen agents use no external skills"]
+    sources = lib.external["sources"]
+    skills_dir = dest / SKILL_DIRS[tool]
+    for sid, names in plan.items():
+        src = sources[sid]
+        root = fetch_source(sid, src, dry_run)
+        for name in names:
+            folder = root / src["path"] / name
+            target = skills_dir / name
+            if dry_run:
+                print(f"would link {target} -> {folder}")
+                continue
+            if not (folder / "SKILL.md").exists():
+                notes.append(f"{sid}: {name} not found at the pinned commit; skipped")
+                continue
+            if target.exists() and not target.is_symlink():
+                notes.append(f"{target} already exists and is not a link; left as it is")
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.is_symlink():
+                target.unlink()
+            try:
+                target.symlink_to(folder, target_is_directory=True)
+            except OSError:  # e.g. Windows without symlink rights
+                shutil.copytree(folder, target, dirs_exist_ok=True)
+                notes.append(f"{name}: copied instead of linked; skills that need their project folder may not run")
+        line = f"{sid} ({src['license']}): {', '.join(names)}. Needs {', '.join(src.get('needs') or ['nothing extra'])}."
+        if src.get("setup"):
+            line += f" One-time setup, run it yourself: cd {root} && {src['setup']}"
+        notes.append(line)
+    return notes
 
 
 def pick(lib, teams: list[str], agents: list[str]):
@@ -62,6 +143,8 @@ def main() -> int:
     p.add_argument("--global", dest="global_", action="store_true", help="install into your home folder for all projects")
     p.add_argument("--dry-run", action="store_true", help="show what would be written, write nothing")
     p.add_argument("--list", action="store_true", help="list teams and agents")
+    p.add_argument("--external", action="store_true",
+                   help="also download and link the open-source tool skills the agents use (see external-skills.yaml)")
     args = p.parse_args()
 
     lib = load_library()
@@ -97,6 +180,9 @@ def main() -> int:
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(f.read_bytes())
+
+    if args.external:
+        warnings += install_external(lib, sub.agents, args.tool, dest, args.dry_run)
 
     verb = "Would install" if args.dry_run else "Installed"
     print(f"{verb} {len(sub.agents)} agents and {len(sub.skills)} skills for {args.tool} into {dest}")

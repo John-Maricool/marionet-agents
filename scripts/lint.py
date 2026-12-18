@@ -38,6 +38,23 @@ def main() -> int:
         if not desc or len(desc) > 1024:
             errors.append(f"{where}: description required, max 1024 chars")
 
+    # External skills (downloaded by install.py --external, never copied into this repo)
+    ext_sources = lib.external.get("sources") or {}
+    ext_skills = lib.external.get("skills") or {}
+    for sid, src in ext_sources.items():
+        for key in ("repo", "commit", "license", "path"):
+            if not (src or {}).get(key):
+                errors.append(f"external-skills.yaml: source '{sid}' needs '{key}'")
+        if src and not re.fullmatch(r"[0-9a-f]{40}", str(src.get("commit", ""))):
+            errors.append(f"external-skills.yaml: source '{sid}' commit must be a full 40-character SHA")
+        if src and not str(src.get("repo", "")).startswith("https://"):
+            errors.append(f"external-skills.yaml: source '{sid}' repo must be an https URL")
+    for sk, info in ext_skills.items():
+        if (info or {}).get("source") not in ext_sources:
+            errors.append(f"external-skills.yaml: skill '{sk}' has unknown source '{(info or {}).get('source')}'")
+        if sk in lib.skills:
+            errors.append(f"external-skills.yaml: skill '{sk}' has the same name as skills/{sk}")
+
     # Agents
     for name in {n for n in names if names.count(n) > 1}:
         errors.append(f"duplicate agent name: {name}")
@@ -94,6 +111,9 @@ def main() -> int:
         for s in m.get("skills") or []:
             if s not in lib.skills:
                 err(f"unknown skill '{s}'")
+        for s in m.get("external_skills") or []:
+            if s not in ext_skills:
+                err(f"external_skills: unknown skill '{s}' (add it to external-skills.yaml)")
         for key in ("inputs", "outputs"):
             for c in m.get(key) or []:
                 if c not in lib.contracts:

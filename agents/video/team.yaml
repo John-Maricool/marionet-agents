@@ -1,0 +1,16 @@
+team: video
+lead: youtube-producer
+members:
+  - youtube-producer
+  - video-scriptwriter
+  - video-editor
+  - video-animator
+routes:
+  - when: YouTube channel strategy, video ideas, titles and thumbnails, Shorts plans, publishing plans, channel analytics
+    to: youtube-producer
+  - when: Video scripts for YouTube, Reels, TikTok, Shorts, demos and explainers
+    to: video-scriptwriter
+  - when: Editing recorded footage, cutting long videos into Shorts, captions, audio clean-up, colour, exports
+    to: video-editor
+  - when: Animated explainers, cartoon and character videos, storyboards, animatics, animated Shorts
+    to: video-animator

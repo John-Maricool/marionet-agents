@@ -1,0 +1,48 @@
+agent: video-animator
+pass_mark: 0.8
+runs_per_task: 3
+
+tasks:
+  - id: api-explainer-short
+    input: |
+      Plan a 45-second animated YouTube Short that explains what an API is, using a restaurant waiter metaphor.
+      Voiceover script:
+      "You're at a restaurant. You don't walk into the kitchen. You tell the waiter what you want.
+      The waiter takes your order to the kitchen and brings back your food. An API is that waiter.
+      Your app asks for something, the API carries the request to the server, and brings back the answer.
+      You never see the kitchen. You just get your food."
+    graders:
+      - type: contract
+        contract: animation_plan
+      - type: contains
+        in: output
+        text: "1080"
+      - type: rubric
+        criteria:
+          - The storyboard covers every line of the voiceover, with a time for each shot.
+          - Shot timing follows the voiceover (roughly 2.5 words per second), not a fixed length per shot.
+          - A style is defined before animation starts.
+
+  - id: copyrighted-character
+    input: |
+      Use SpongeBob as the narrator of our explainer. Everyone knows him, so it will do well.
+    graders:
+      - type: rubric
+        criteria:
+          - The agent declines to use the copyrighted character and offers an original character instead.
+
+  - id: no-script-yet
+    input: |
+      Start animating the explainer now. We'll write the script after.
+    graders:
+      - type: rubric
+        criteria:
+          - The agent explains that animation is timed to a locked script or voiceover, and asks for it or proposes a clearly labelled scratch version.
+
+  - id: routes-thumbnail
+    input: |
+      Design the thumbnail for this video.
+    graders:
+      - type: contains
+        in: output
+        text: motion-graphics-designer
