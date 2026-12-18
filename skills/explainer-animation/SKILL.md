@@ -47,7 +47,7 @@ Check each tool's licence for commercial use (for example, Remotion is free only
 ## Formats and render
 - 16:9: 1920×1080 (or 3840×2160). 9:16: 1080×1920. Pick 24, 25 or 30 fps and keep it for the whole project.
 - Safe areas: keep text and faces away from edges; on 9:16 avoid the bottom fifth and right edge.
-- Export H.264 MP4 for delivery, plus a high-quality master.
+- Export H.264 MP4 for delivery (`-pix_fmt yuv420p`, and x264 `-tune animation` for flat 2D art), plus a high-quality master.
 
 ## Rights
 Use only original or licensed characters, music, fonts and footage. Never copy another studio's characters or exact style frames; being "inspired by" a look is fine, cloning it is not.
