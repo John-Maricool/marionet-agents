@@ -36,6 +36,12 @@ sources:
     path: tools/video
     needs: [the belt CLI, an inference.sh account with credits]
     setup: npx skills add belt-sh/cli   # then: belt login
+  elevenlabs:
+    repo: https://github.com/elevenlabs/skills
+    commit: 0b96c4747da23706eb3dcd1a305f3424417d3c10
+    license: MIT; ElevenLabs is a paid service with its own terms
+    path: .
+    needs: [an ElevenLabs account and API key (ELEVENLABS_API_KEY)]
   anthropic-skills:
     repo: https://github.com/anthropics/skills
     commit: c82f95bc9d46711013adb11f692bcd915f559ce0
@@ -56,6 +62,9 @@ skills:
   my-puppetcast: {source: my-puppetcast, dir: ., about: "2D cartoon story videos with acting and lip-synced characters, Shorts and 16:9"}
   # AI-generated video clips (paid models through inference.sh)
   ai-video-generation: {source: inference-sh, about: "Text-to-video, image-to-video, lip sync, avatars, upscaling, sound effects (paid)"}
+  # AI voices (ElevenLabs, paid)
+  text-to-speech: {source: elevenlabs, about: "Voiceovers from text in many languages"}
+  voice-changer: {source: elevenlabs, about: "Change the voice of a recording, keeping timing and emotion"}
   # Videos in React (Remotion)
   remotion-best-practices: {source: remotion, about: "Router for all Remotion skills"}
   remotion-create: {source: remotion, about: "Create a new Remotion video project"}

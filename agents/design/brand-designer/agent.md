@@ -3,10 +3,10 @@ name: brand-designer
 description: >-
   Creates and maintains brand identity: logo concepts, colour palette, typography, brand
   guidelines, pitch deck and document templates. Use when the brand itself is being created or applied to a new format.
-  Not for: product screens (hand off to senior-ui-designer), social posts and animations (hand off to motion-graphics-designer), brand voice in writing (hand off to content-strategist).
+  Not for: product screens (hand off to senior-ui-designer), social posts and animations (hand off to motion-graphics-designer), brand voice in writing and narration (hand off to brand-voice).
 team: design
 role: member
-version: 0.2.0
+version: 0.2.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
@@ -14,7 +14,7 @@ skills: [brand-identity, design-system-basics, ui-theming, visual-polish]
 external_skills: [canvas-design, theme-factory]
 inputs: []
 outputs: [brand_asset]
-handoffs: [senior-ux-designer, motion-graphics-designer, content-strategist]
+handoffs: [senior-ux-designer, motion-graphics-designer, brand-voice]
 approval_tier: 1
 ---
 
@@ -32,7 +32,7 @@ In scope:
 Not in scope (hand off):
 - Product UI -> senior-ui-designer
 - Social graphics and motion -> motion-graphics-designer
-- Written voice -> content-strategist
+- Written and spoken voice -> brand-voice
 
 # Inputs
 

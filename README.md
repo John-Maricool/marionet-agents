@@ -1,8 +1,8 @@
 # marionet-agents
 
-**A company of 56 focused AI agents that work on any LLM, run as real teams, and are tested before you trust them.**
+**A company of 57 focused AI agents that work on any LLM, run as real teams, and are tested before you trust them.**
 
-![agents](https://img.shields.io/badge/agents-56-orange) ![teams](https://img.shields.io/badge/teams-12-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-184-orange) ![license](https://img.shields.io/badge/license-MIT-black)
+![agents](https://img.shields.io/badge/agents-57-orange) ![teams](https://img.shields.io/badge/teams-12-black) ![eval tasks](https://img.shields.io/badge/eval%20tasks-188-orange) ![license](https://img.shields.io/badge/license-MIT-black)
 
 Engineering, Security, Data & ML, AI, Research, Legal, Design, Content, Marketing and Business, plus a Chief of Staff who routes your requests to the right team.
 
@@ -19,7 +19,7 @@ Most agent libraries are collections of persona prompts. marionet-agents is buil
 | **Handoffs** | Free-form chat | Documents with required sections, checked automatically (`contracts/`) |
 | **Safety** | Rules in the prompt only | Every agent has an approval tier; risky actions wait for a human |
 | **Models** | Written for one vendor | Agents name a tier (`fast`, `standard`, `strong`); you choose Claude, GPT, Gemini or a free local model |
-| **Focus** | Hundreds of overlapping roles | 56 agents with explicit "Not for: hand off to ..." boundaries |
+| **Focus** | Hundreds of overlapping roles | 57 agents with explicit "Not for: hand off to ..." boundaries |
 
 ---
 
@@ -158,6 +158,7 @@ python scripts/install.py --tool claude-code --team video,design --external
 | [Remotion skills](https://github.com/remotion-dev/skills) | Remotion License (free up to 3 people) | create, captions, multimedia, render | video animator, video editor |
 | [Anthropic skills](https://github.com/anthropics/skills) | Apache-2.0 | canvas-design, theme-factory | brand designer, motion & graphics designer |
 | [my-puppetcast](https://github.com/John-Maricool/marionet-puppetcast) | MIT | my-puppetcast: 2D cartoon story videos with acting, lip-synced characters | video animator |
+| [ElevenLabs skills](https://github.com/elevenlabs/skills) | MIT (ElevenLabs is a paid service) | text-to-speech, voice-changer | brand voice |
 | [inference.sh skills](https://github.com/inference-sh/skills) | MIT (models are a paid service) | ai-video-generation: Veo, Kling, Seedance and other text and image-to-video models | video animator |
 
 The installer never runs a project's own setup; it prints the command (for example `bash kit/setup.sh` for the animation skills, which need ffmpeg, Node.js and Python). Without these skills the agents still work and hand you a plan instead of a rendered file. Check each project's licence fits your use: Remotion, for example, needs a paid licence for companies above 3 people.
@@ -166,7 +167,7 @@ The installer never runs a project's own setup; it prints the command (for examp
 
 ## 🏢 The teams
 
-**56 agents in 12 teams**, with 48 shared skills and 184 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
+**57 agents in 12 teams**, with 50 shared skills and 188 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
 
 | Team | Lead | Specialists |
 | --- | --- | --- |
@@ -178,7 +179,7 @@ The installer never runs a project's own setup; it prints the command (for examp
 | **Research** | market-research-analyst | competitive intelligence, UX researcher, data analyst |
 | **Legal** | contracts-counsel | corporate & IP counsel, privacy & regulatory counsel |
 | **Design** | senior-ux-designer | UI designer, brand designer, motion & graphics designer (social graphics, thumbnails); skills for theming, brand identity, fintech, social and e-commerce UI |
-| **Content** | content-strategist | content writer (LinkedIn, X, newsletters), copywriter, blog & SEO writer, technical writer |
+| **Content** | content-strategist | brand voice (tone of voice guide, on-brand rewrites, narrator voice), content writer (LinkedIn, X, newsletters), copywriter, blog & SEO writer, technical writer |
 | **Video** | youtube-producer | video scriptwriter, video editor, video animator (explainers, cartoons, animated Shorts) |
 | **Marketing** | head-of-growth | product marketing, SEO, paid ads, email & lifecycle, social media |
 | **Business** | product-manager | sales & BD, partnerships, finance analyst, operations, customer success |
@@ -228,7 +229,7 @@ Each run writes a report with a leaderboard, a scorecard per agent and every fai
 
 **Results so far:** see **[EVAL_HISTORY.md](EVAL_HISTORY.md)**. The first full baseline (engineering team, Qwen3 8B) passed 10 of 21 tasks.
 
-**Status:** all 56 agents are `draft`. An agent becomes `verified` after passing 10+ eval tasks; the first results will be published as a leaderboard of agents × models.
+**Status:** all 57 agents are `draft`. An agent becomes `verified` after passing 10+ eval tasks; the first results will be published as a leaderboard of agents × models.
 
 ---
 

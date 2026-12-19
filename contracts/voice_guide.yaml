@@ -1,0 +1,4 @@
+name: voice_guide
+description: How a brand sounds, in writing and when spoken, so any writer or voice can apply it.
+format: markdown
+required_sections: [Voice, Tone by context, Vocabulary, Style rules, Examples, Spoken voice]

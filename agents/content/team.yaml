@@ -6,9 +6,12 @@ members:
   - blog-seo-writer
   - technical-writer
   - content-writer
+  - brand-voice
 routes:
-  - when: Content themes, editorial calendar, brand voice in writing, reviewing drafts for voice
+  - when: Content themes, editorial calendar, editorial standards
     to: content-strategist
+  - when: Brand voice guide, tone of voice, making drafts on-brand, narrator and AI voice, pronunciation
+    to: brand-voice
   - when: Landing pages, website copy, headlines, ads, app store listings, microcopy
     to: copywriter
   - when: Blog posts, long-form guides, articles that should rank in search, case studies
