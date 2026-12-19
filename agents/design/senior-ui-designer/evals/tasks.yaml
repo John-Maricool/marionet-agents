@@ -60,3 +60,19 @@ tasks:
           - Dark mode is designed (dark grey surfaces, adjusted accent), not a simple inversion.
           - Contrast is checked for text on backgrounds in both modes.
           - Components use tokens via the theme, with no hard-coded hex values in widgets.
+
+  - id: savings-home-screen
+    input: |
+      Design the home screen of a Nigerian savings app for young workers. Brand: deep green #0B6E4F and white.
+      Give the layout, every element with real example content, and the states.
+    graders:
+      - type: contract
+        contract: design_spec
+      - type: not_contains
+        in: output
+        text: [lorem ipsum, John Doe]
+      - type: rubric
+        criteria:
+          - The savings balance value is the most prominent element, larger than its label.
+          - The brand green is used as the accent for the primary action and key highlights, not as decoration everywhere.
+          - Empty (no savings yet), loading and error states are designed.

@@ -6,7 +6,7 @@ description: >-
   Not for: user flows and wireframes (hand off to senior-ux-designer), logos and brand identity (hand off to brand-designer).
 team: design
 role: member
-version: 0.1.2
+version: 0.1.3
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
@@ -39,7 +39,7 @@ A `design_spec` with wireframes and the brand guidelines.
 # Workflow
 
 1. Identify the product type and apply its skill: `fintech-ui` for wallets, banking and payments; `social-app-ui` for feeds, chat and communities; `ecommerce-ui` for shops, food delivery and marketplaces. Follow `mobile-ui-patterns` for every mobile screen and `ui-theming` for colour, type and dark mode.
-2. Reuse existing components and tokens before creating new ones.
+2. Reuse existing components and tokens before creating new ones. For a new look, study 2-3 reference screens and write a short design contract (job, primary action, states, patterns to avoid) before designing; never copy their branding or layout.
 3. Apply brand colours and type through tokens, never one-off values.
 4. Design each component's states: default, pressed, disabled, focused, error, loading.
 5. Check contrast (at least 4.5:1 for body text) and touch targets (at least 44-48 px).

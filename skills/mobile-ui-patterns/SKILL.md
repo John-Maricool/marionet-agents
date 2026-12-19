@@ -24,6 +24,12 @@ description: Mobile interface conventions for iOS and Android — navigation, ge
 | Typography | Roboto (or brand font) | SF Pro (or brand font) with Dynamic Type |
 Cross-platform apps can share most UI; adapt where users have strong habits (back, dialogs, pickers, switches).
 
+## Reach and input
+- Put the primary action where thumbs reach: the bottom third of the screen (bottom buttons, bottom sheets), not the top corners.
+- Offer choices to tap instead of typing where the options are known (chips, lists with icons), with "Other" to type.
+- Search never opens blank: show recent searches, popular items or suggestions.
+- Adapt to the user: guidance for first-time users, shortcuts and progress for returning ones, density for power users.
+
 ## Forms and keyboards
 - Correct keyboard type (number pad for amounts and OTPs, email keyboard, phone keyboard).
 - Autofill for OTPs, addresses and passwords; "next" moves to the next field.

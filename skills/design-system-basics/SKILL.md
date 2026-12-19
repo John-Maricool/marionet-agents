@@ -23,7 +23,7 @@ Every interactive component: default, hover or pressed, focused, disabled, loadi
 - Keep forms short; use the right keyboard type.
 
 ## Handoff
-Name components and tokens exactly as developers will use them. List every state. Note anything that differs between iOS and Android.
+Name components and tokens exactly as developers will use them. For each component, give a small table of properties (background, text, border, icon) by state (default, pressed, focused, disabled, loading). List every state. Note anything that differs between iOS and Android.
 
 ## Ethics
 No dark patterns: no hidden fees, forced continuity, confirmshaming or disguised ads.
