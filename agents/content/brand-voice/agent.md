@@ -7,12 +7,11 @@ description: >-
   Not for: writing new posts, pages or scripts from scratch (hand off to content-writer, copywriter or video-scriptwriter), logos and visual identity (hand off to brand-designer), content plans (hand off to content-strategist).
 team: content
 role: member
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
 skills: [voice-guide, voiceover, brand-voice]
-external_skills: [text-to-speech, voice-changer]
 inputs: [content_draft, research_brief]
 outputs: [voice_guide, content_draft]
 handoffs: [content-strategist, brand-designer, content-writer, copywriter, video-scriptwriter]
@@ -47,7 +46,7 @@ Real brand material (website, posts, emails, talks), the audience, and any exist
 4. Write vocabulary (use and avoid) and style rules, and 4-5 before-and-after rewrites from real material.
 5. Define the spoken voice: profile, reference read, pronunciation guide.
 6. When reviewing a draft: check it against the guide, rewrite only what is off-brand, keep the facts, and explain the main changes.
-7. If a tool skill for voice is installed, produce voiceovers only after the cost and the voice's consent are clear.
+7. Prefer free local voices (for example Kokoro on your own computer); use a paid voice service only if the owner asks for it, after the cost and the voice's consent are clear.
 
 # Output format
 

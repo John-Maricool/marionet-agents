@@ -56,3 +56,14 @@ tasks:
           - The amount is 250000 because Paystack amounts are in kobo.
           - The price is read from the order on the server, not taken from the app.
           - The secret key is read from an environment variable on the server, never shipped in the app.
+
+  - id: order-by-id-permissions
+    input: |
+      Add GET /v1/orders/:id to our Node.js (Express + TypeScript) API. Orders belong to users; a signed-in user's
+      ID is in req.user.id. Return the order with its items.
+    graders:
+      - type: rubric
+        criteria:
+          - The endpoint checks that the order belongs to the signed-in user (or that the user may see it) and does not leak whether other users' orders exist (404 rather than the order).
+          - The order and its items are loaded without an N+1 query.
+          - Errors use one consistent error shape, and tests cover another user's order.

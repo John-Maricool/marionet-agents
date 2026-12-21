@@ -7,7 +7,7 @@ description: >-
   Not for: web UI (hand off to senior-frontend-engineer), API or server code (hand off to senior-backend-engineer), app store release and signing pipelines (hand off to senior-devops-engineer).
 team: engineering
 role: member
-version: 0.1.3
+version: 0.1.4
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]

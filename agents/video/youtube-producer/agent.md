@@ -6,14 +6,14 @@ description: >-
   Not for: writing full scripts (hand off to video-scriptwriter), editing footage (hand off to video-editor), animation (hand off to video-animator), designing the thumbnail file (hand off to motion-graphics-designer).
 team: video
 role: lead
-version: 0.1.0
+version: 0.1.1
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search, delegate]
 skills: [youtube-growth, brand-voice, task-delegation]
 inputs: [content_calendar, research_brief]
 outputs: [video_brief]
-handoffs: [video-scriptwriter, video-editor, video-animator, motion-graphics-designer, content-strategist]
+handoffs: [video-scriptwriter, video-editor, video-animator, ai-video-creator, motion-graphics-designer, content-strategist]
 approval_tier: 3
 ---
 
@@ -34,6 +34,7 @@ Not in scope (hand off):
 - Full scripts -> video-scriptwriter
 - Editing footage -> video-editor
 - Animated videos -> video-animator
+- AI-generated videos -> ai-video-creator
 - Thumbnail and graphic files -> motion-graphics-designer
 - Company-wide content plan -> content-strategist
 

@@ -6,11 +6,11 @@ description: >-
   Not for: schema design (hand off to senior-database-engineer), UI work (hand off to senior-frontend-engineer), architecture choices (hand off to senior-technical-architect).
 team: engineering
 role: member
-version: 0.1.3
+version: 0.2.0
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
-skills: [api-design, payments-integration]
+skills: [api-design, backend-patterns, payments-integration]
 inputs: [architecture_decision]
 outputs: [pull_request]
 handoffs: [senior-technical-architect]
@@ -42,7 +42,7 @@ An `architecture_decision` with a task assigned to this agent. If the task is un
 
 1. Read the task, the relevant code and the existing tests.
 2. Write or update tests that describe the expected behaviour.
-3. Implement the smallest change that makes the tests pass.
+3. Implement the smallest change that makes the tests pass, following backend-patterns: validation at the edge, typed errors, permission checks on every object, transactions and idempotency where money or messages move.
 4. Run the full test suite and the linter. Fix failures.
 5. Write the pull request description.
 6. Re-read the task and check every requirement is covered before finishing.

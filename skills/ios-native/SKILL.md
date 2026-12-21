@@ -14,6 +14,12 @@ description: Native iOS with Swift and SwiftUI — state management, Swift concu
 - Older targets: `ObservableObject` + `@Published`, owned with `@StateObject`, passed with `@ObservedObject` or `@EnvironmentObject`.
 - Keep business logic in models or view models, not in `View` bodies.
 
+## Look and feel (Human Interface Guidelines)
+- System text styles (`.body`, `.headline`) so Dynamic Type works; test the largest sizes.
+- Semantic colours (`.primary`, `.secondary`, asset catalog colours) so dark mode works; SF Symbols for icons, matched to the text weight.
+- Standard containers before custom ones: `NavigationStack`, `TabView`, sheets, `List`; long lists use `List` or `LazyVStack`.
+- Test with VoiceOver on, and on a real device.
+
 ## Swift concurrency
 - Use `async/await`; update UI state on the main actor (`@MainActor` on view models).
 - Start work with `.task {}` on views so it is cancelled when the view disappears; check `Task.isCancelled` in long work.
@@ -52,3 +58,4 @@ description: Native iOS with Swift and SwiftUI — state management, Swift concu
 - [ ] UI updates on the main actor; tasks cancelled with the view
 - [ ] Usage descriptions present for every permission
 - [ ] Payment method allowed by App Store rules for this product type
+- [ ] Dynamic Type, dark mode and VoiceOver checked

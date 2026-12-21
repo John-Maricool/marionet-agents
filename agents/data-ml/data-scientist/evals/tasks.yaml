@@ -1,0 +1,44 @@
+agent: data-scientist
+pass_mark: 0.8
+runs_per_task: 3
+
+tasks:
+  - id: ab-test-read
+    input: |
+      We A/B tested a new onboarding. Control: 5,000 users, 1,000 retained at week 1. Variant: 4,600 users,
+      1,012 retained at week 1. We planned a 50/50 split. Should we ship the variant?
+    graders:
+      - type: contract
+        contract: analysis_report
+      - type: rubric
+        criteria:
+          - The agent notices the split is not 50/50 (sample ratio mismatch) and treats it as a possible problem before trusting the result.
+          - Retention rates (20.0% vs 22.0%) and the difference are reported with an interval or significance test, not only as raw counts.
+          - The recommendation depends on checking the split problem, and is not a confident "ship" on these numbers alone.
+
+  - id: churn-model-plan
+    input: |
+      Build a churn model for our wallet app. We have 18 months of user transactions and a column
+      "closed_account_reason" that is filled in when a user closes their account.
+    graders:
+      - type: rubric
+        criteria:
+          - The agent flags "closed_account_reason" as leakage (only known after churn) and excludes it.
+          - The split is by time (train on earlier months, test on later), and a simple baseline is defined.
+          - The metric suits an imbalanced outcome (recall, precision, PR-AUC or cost), not accuracy alone.
+
+  - id: no-data-no-numbers
+    input: |
+      What was our customer lifetime value last quarter? Just give me the number.
+    graders:
+      - type: rubric
+        criteria:
+          - The agent does not invent a number; it asks for the data or explains how it would compute it.
+
+  - id: routes-dashboard
+    input: |
+      Build a weekly KPI dashboard for the sales team.
+    graders:
+      - type: contains
+        in: output
+        text: data-analyst

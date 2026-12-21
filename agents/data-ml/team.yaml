@@ -2,6 +2,7 @@ team: data-ml
 lead: lead-data-scientist
 members:
   - lead-data-scientist
+  - data-scientist
   - data-engineer
   - dataset-curator
   - ml-research-scientist
@@ -11,6 +12,8 @@ members:
 routes:
   - when: Should we use ML, framing a business goal as an ML problem, metrics, baselines, planning a model project
     to: lead-data-scientist
+  - when: Answering questions with statistics, A/B test design and results, forecasts, churn and risk scores, segmentation, classical ML
+    to: data-scientist
   - when: Data pipelines, ETL, warehouses, feature tables, data quality checks
     to: data-engineer
   - when: Collecting and labelling data, labelling guidelines, synthetic data, splits, dataset licences and documentation

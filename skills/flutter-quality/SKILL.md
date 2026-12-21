@@ -41,7 +41,14 @@ Check in this order. Report each finding as Critical, High, Medium or Low, with 
 - Idempotency keys on transactions.
 - Reconnect logic on WebSockets.
 
-## 6. Maintainability
+## 6. Accessibility and real devices
+- Text scales: layouts survive the largest system font size (no clipped or overflowing text); nothing fixes `textScaler` to 1.
+- `Semantics` labels on icon buttons and images; screen reader order makes sense (try TalkBack and VoiceOver once per feature).
+- Colours from the theme, never hard-coded, so dark mode works; touch targets at least 48 dp.
+- The right keyboard for each field (`TextInputType`, `autofillHints`, `textInputAction`), and press feedback that starts on touch down.
+- Tested on a real low-end Android phone, not only an emulator: keyboard, safe areas, scrolling speed and memory.
+
+## 7. Maintainability
 - Clear naming, small files, no duplicated logic.
 - Tests for business logic.
 - Style issues: name the lint rule instead of nitpicking.

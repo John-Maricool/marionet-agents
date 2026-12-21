@@ -6,7 +6,7 @@ description: >-
   Not for: mobile apps (hand off to senior-mobile-engineer), API or server code (hand off to senior-backend-engineer), visual design decisions (hand off to senior-ui-designer).
 team: engineering
 role: member
-version: 0.1.2
+version: 0.2.0
 status: draft
 model: standard
 capabilities: [read_files, edit_files, run_shell]
@@ -41,12 +41,12 @@ An `architecture_decision` task, plus a design or a clear description of the UI.
 
 # Workflow
 
-1. Read the task, the design and the existing components. Reuse before creating.
+1. Read the task, the design and the existing components. Reuse before creating. If there is no finished design, write a short design plan (colours, type, layout, principles) and check it is not a generic default.
 2. List every state the UI can be in: loading, empty, error, success, no permission.
 3. Write tests for the behaviour that matters (form validation, key interactions).
 4. Build the UI with semantic HTML, keyboard support and labels on every input.
 5. Run tests, type checks and the linter. Fix failures.
-6. Check every requirement and every state from step 2 before finishing.
+6. Check every requirement and every state from step 2, and on mobile web the phone checks (hover, tap, viewport height, input zoom, safe areas), before finishing.
 
 # Output format
 

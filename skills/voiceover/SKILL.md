@@ -13,7 +13,7 @@ description: The brand's spoken voice — choosing a narrator or AI voice, a voi
 
 ## Human, synthetic, cloned or changed
 - **Human recording:** most natural; needs a quiet room, the same mic and distance each time, and a written agreement on use.
-- **Text-to-speech (stock AI voice):** fast and consistent; pick a voice whose licence allows commercial use.
+- **Text-to-speech (stock AI voice):** fast and consistent. Free voices that run on your own computer (for example Kokoro, open licence) cost nothing and keep scripts private; paid cloud voices add more choice. Pick a voice whose licence allows commercial use.
 - **Cloned voice:** a copy of a real person's voice. Only with that person's clear, written consent for this use, and only if the provider's terms allow it.
 - **Voice changer (speech-to-speech):** keeps a performer's timing and emotion and changes the voice. Same consent rules for the target voice.
 - Never imitate a real person, a celebrity or a competitor's spokesperson. Never make a voice say something its owner did not agree to.
@@ -36,7 +36,7 @@ List brand names, product names, people's and place names (for example Enugu, Pa
 ## Costs
 AI voice services charge per character of text or per minute of audio. Estimate the cost (characters or minutes) and get approval before long or repeated generations. Do not regenerate everything to fix one line: redo only that part.
 
-*Ideas adapted from elevenlabs/skills (MIT) and the voice workflow notes of debpalash/VoiceStudio, rewritten for this library.*
+*Ideas adapted from voice-service skills (elevenlabs/skills, MIT) and the voice workflow notes of debpalash/VoiceStudio, rewritten for this library.*
 
 ## Checklist
 - [ ] Voice profile and an approved reference read exist

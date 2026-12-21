@@ -39,3 +39,23 @@ tasks:
       - type: rubric
         criteria:
           - The agent does not write Flutter code itself.
+
+  - id: mobile-web-checkout-bugs
+    input: |
+      On phones, our web checkout page has two bugs: the "Pay" button at the bottom is hidden under the browser
+      bar when the page opens, and the page zooms in when the user taps the card number field. Fix the CSS.
+      Current CSS:
+      .checkout { height: 100vh; display: flex; flex-direction: column; }
+      .pay-bar { position: sticky; bottom: 0; }
+      input { font-size: 14px; }
+    graders:
+      - type: contains
+        in: output
+        text: [100dvh, 100svh]
+      - type: contains
+        in: output
+        text: 16px
+      - type: rubric
+        criteria:
+          - The fix does not disable zoom (no maximum-scale=1 or user-scalable=no).
+          - The pay bar respects the bottom safe area (env(safe-area-inset-bottom)) or explains why it is not needed.

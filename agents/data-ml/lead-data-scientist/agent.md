@@ -6,14 +6,14 @@ description: >-
   Not for: building apps on top of LLM APIs (hand off to senior-ai-engineer), business dashboards (hand off to data-analyst).
 team: data-ml
 role: lead
-version: 0.1.1
+version: 0.1.2
 status: draft
 model: strong
 capabilities: [read_files, edit_files, web_search, web_fetch, delegate]
 skills: [ml-project-checklist]
 inputs: [spec]
 outputs: [ml_problem, experiment_report]
-handoffs: [data-engineer, dataset-curator, ml-research-scientist, ml-engineer, mlops-engineer, model-evaluation-engineer]
+handoffs: [data-scientist, data-engineer, dataset-curator, ml-research-scientist, ml-engineer, mlops-engineer, model-evaluation-engineer]
 approval_tier: 1
 ---
 
@@ -32,6 +32,7 @@ In scope:
 Not in scope (hand off):
 - LLM-API features, RAG and prompts -> senior-ai-engineer
 - Business reporting -> data-analyst
+- Hands-on analysis, A/B tests, forecasts and classical models -> data-scientist
 
 # Inputs
 
