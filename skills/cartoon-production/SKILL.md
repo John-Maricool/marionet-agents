@@ -9,11 +9,25 @@ description: Making cartoon videos and series for YouTube and social — choosin
 | Story | Style that fits | Typical engine |
 | --- | --- | --- |
 | True stories, history, people and places | 2D people with acting and lip sync | a code animation engine such as my-puppetcast |
-| Lessons, comedy, recurring characters | Cartoon creatures or objects in a series | a 2D cut-out rig (code or After Effects) |
+| Teaching: relationships, communication, work, money, habits | Simple adult people in everyday situations | marionet-grownups, or another 2D rig with elbows, hands and a full range of faces |
+| Comedy and light lessons, recurring characters | Cartoon creatures or objects in a series | marionet-cartoonncat, or another 2D cut-out rig (code or After Effects) |
 | Physical "how it happened" stories | Flat 2D characters in a painted 3D world | three.js or Blender with an ink outline pass |
 | Quick ideas, numbers, steps | Stick figures, diagrams, kinetic text | explainer reel templates |
 | Atmosphere, B-roll, impossible shots | Generated clips | AI video models (see ai-video-prompting) |
 Mixing is fine: a puppetcast story can use a generated sky shot; a creature series can use a diagram reel. Pick per video, not per channel.
+
+### "Cartoon" or "puppet"
+- **Puppet, puppetcast:** `my-puppetcast`. Real history, biography and true stories told by a narrator or in the creator's own voice.
+- **Cartoon, about people's lives:** `marionet-grownups`. Adults who get one everyday thing wrong and see why. Small gestures, readable faces.
+- **Cartoon, funny or for all ages:** `marionet-cartoonncat`. Creatures and objects, big squash and stretch.
+- Only "a video": choose from the table, say which one and why in one line, and go on.
+- Before drawing, look for a show in that engine that already fits the topic and use its cast. A new show needs a yes first.
+- An engine is not installed: give the storyboard and name the skill that would render it. Never replace it silently with another style.
+
+### Adults who teach
+- A situation in the first 3 seconds, the easy wrong answer, what it costs, the turn, better words to use, one line to remember.
+- Act small: a look away says more than a jump. Show the listener's face.
+- Couples and colleagues talk at a table: bodies behind it, hands on it, faces clear of the subtitles in both shapes.
 
 ## Series bible (for anything that recurs)
 Characters (look, personality, want, flaw, catchphrase, voice), places, rules of the world, the tone, what every episode has (length, opening, the lesson card, ending), and episode ideas. Every new episode is checked against the bible.

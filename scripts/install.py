@@ -57,7 +57,8 @@ def fetch_source(sid: str, src: dict, dry_run: bool) -> Path:
         sys.exit("git is needed for --external")
     if not (where / ".git").exists():
         where.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([git, "clone", "--quiet", src["repo"], str(where)], check=True)
+        env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"} if src.get("private") else None  # no access: fail, do not ask for a password
+        subprocess.run([git, "clone", "--quiet", src["repo"], str(where)], check=True, env=env)
     have = subprocess.run([git, "-C", str(where), "cat-file", "-e", src["commit"] + "^{commit}"], capture_output=True)
     if have.returncode != 0:
         subprocess.run([git, "-C", str(where), "fetch", "--quiet", "origin"], check=True)
@@ -78,7 +79,13 @@ def install_external(lib, agents, tool: str, dest: Path, dry_run: bool) -> list[
     skills_dir = dest / SKILL_DIRS[tool]
     for sid, names in plan.items():
         src = sources[sid]
-        root = fetch_source(sid, src, dry_run)
+        try:
+            root = fetch_source(sid, src, dry_run)
+        except subprocess.CalledProcessError:
+            if not src.get("private"):
+                raise
+            notes.append(f"{sid}: private project that this computer's git login cannot open; skipped {', '.join(names)}")
+            continue
         reg = lib.external["skills"]
         for name in names:
             sub_dir = reg[name].get("dir")

@@ -29,6 +29,14 @@ sources:
     path: .
     needs: [Node.js 20+, Python 3.9-3.13, ffmpeg, about 3 GB of disk]
     setup: bash scripts/setup.sh check   # the skill installs what is missing and asks first
+  marionet-cartoonncat:
+    repo: https://github.com/John-Maricool/marionet-cartoonncat
+    commit: 15573e022c357907e3b9ac0dcf582482b87623fa
+    private: true   # only for people with access; the installer skips it for everybody else
+    license: private, all rights reserved (Remotion inside needs its own licence for companies above 3 people)
+    path: skills
+    needs: [access to the private repository, Node.js 20+, Python 3.10-3.13, ffmpeg, about 3 GB of disk]
+    setup: ./cartoon.sh check   # then ./cartoon.sh install for what is missing
   inference-sh:
     repo: https://github.com/inference-sh/skills
     commit: ad7935d9a1972c81b87fa00deb27869b0524e371
@@ -54,6 +62,9 @@ skills:
   minimalistic-graphics: {source: claude-animation-skills, about: "Hairline steps and one dot, minimal motivational reel"}
   # 2D cartoon story videos with acting, talking characters (my-puppetcast)
   my-puppetcast: {source: my-puppetcast, dir: ., about: "2D cartoon story videos with acting and lip-synced characters, Shorts and 16:9"}
+  # Cartoon series and teaching cartoons (marionet-cartoonncat, private)
+  marionet-cartoonncat: {source: marionet-cartoonncat, dir: ., about: "Cartoon series with bouncy original creatures: comedy and life lessons, Shorts and 16:9"}
+  marionet-grownups: {source: marionet-cartoonncat, about: "Teaching cartoons with simple adult people: relationships, work, money, habits, Shorts and 16:9"}
   # AI-generated video clips (paid models through inference.sh)
   ai-video-generation: {source: inference-sh, about: "Text-to-video, image-to-video, lip sync, avatars, upscaling, sound effects (paid)"}
   # Videos in React (Remotion)

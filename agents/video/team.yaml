@@ -13,7 +13,7 @@ routes:
     to: video-scriptwriter
   - when: Editing recorded footage, cutting long videos into Shorts, captions, audio clean-up, colour, exports
     to: video-editor
-  - when: Animated explainers, cartoon and character videos made in code or animation tools (puppetcast, cartoon rigs, 3D worlds, reels), storyboards, animatics
+  - when: Animated explainers, cartoon and character videos made in code or animation tools (puppetcast, cartoon creatures, adult teaching cartoons, 3D worlds, reels), storyboards, animatics
     to: video-animator
   - when: Videos made with generative AI (text or image to video, AI cartoon shorts, talking avatars, AI B-roll)
     to: ai-video-creator
