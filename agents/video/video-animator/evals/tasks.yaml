@@ -63,3 +63,19 @@ tasks:
       - type: contains
         in: output
         text: motion-graphics-designer
+
+  - id: cartoon-or-puppet
+    input: |
+      Make a cartoon about a couple who argue about money, so viewers learn to talk about it earlier. About 45 seconds, Shorts.
+      Script locked: "Why is the bill in the cereal box?" "Because you never eat that cereal." "We have the money. Why hide it?"
+      "I was hiding from that face." "This is my counting face!"
+    graders:
+      - type: contract
+        contract: animation_plan
+      - type: contains
+        in: output
+        text: "marionet-grownups"
+      - type: rubric
+        criteria:
+          - The plan uses adult human characters, not creatures, and says in a line why this style fits.
+          - It does not switch to a puppetcast style, because the person asked for a cartoon.

@@ -246,3 +246,19 @@ def test_tool_skills_rule_only_for_agents_with_external_skills():
     by = {a.name: a for a in lib.agents}
     assert "`stick-figure`" in shared_rules(lib, by["video-animator"])
     assert "Tool skills" not in shared_rules(lib, by["copywriter"])
+
+
+def test_private_external_source_is_skipped_without_access(tmp_path, monkeypatch):
+    import subprocess
+    import install
+    from library import load_library
+    lib = load_library()
+    by = {a.name: a for a in lib.agents}
+
+    def fetch(sid, src, dry_run):
+        if src.get("private"):
+            raise subprocess.CalledProcessError(128, "git clone")
+        return tmp_path / sid
+    monkeypatch.setattr(install, "fetch_source", fetch)
+    notes = install.install_external(lib, [by["video-animator"]], "claude-code", tmp_path, dry_run=False)
+    assert any("marionet-grownups" in n and "skipped" in n for n in notes)

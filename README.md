@@ -158,6 +158,7 @@ python scripts/install.py --tool claude-code --team video,design --external
 | [Remotion skills](https://github.com/remotion-dev/skills) | Remotion License (free up to 3 people) | create, captions, multimedia, render | video animator, video editor |
 | [Anthropic skills](https://github.com/anthropics/skills) | Apache-2.0 | canvas-design, theme-factory | brand designer, motion & graphics designer |
 | [my-puppetcast](https://github.com/John-Maricool/marionet-puppetcast) | MIT | my-puppetcast: 2D cartoon story videos with acting, lip-synced characters | video animator, AI video creator |
+| marionet-cartoonncat | Private | marionet-cartoonncat: cartoon creature series; marionet-grownups: teaching cartoons with adult people. Skipped without access to the repository | video animator |
 | [inference.sh skills](https://github.com/inference-sh/skills) | MIT (models are a paid service) | ai-video-generation: Veo, Kling, Seedance and other text and image-to-video models | AI video creator |
 
 The installer never runs a project's own setup; it prints the command (for example `bash kit/setup.sh` for the animation skills, which need ffmpeg, Node.js and Python). Without these skills the agents still work and hand you a plan instead of a rendered file. Check each project's licence fits your use: Remotion, for example, needs a paid licence for companies above 3 people.
@@ -166,7 +167,7 @@ The installer never runs a project's own setup; it prints the command (for examp
 
 ## 🏢 The teams
 
-**59 agents in 12 teams**, with 54 shared skills and 198 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
+**59 agents in 12 teams**, with 54 shared skills and 199 eval tasks. Full list with what every agent does: **[ROSTER.md](ROSTER.md)**.
 
 | Team | Lead | Specialists |
 | --- | --- | --- |
