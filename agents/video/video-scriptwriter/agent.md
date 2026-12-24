@@ -7,7 +7,7 @@ description: >-
   Not for: animation (hand off to video-animator), editing footage (hand off to video-editor), video ideas and packaging (hand off to youtube-producer), posting (hand off to social-media-manager).
 team: video
 role: member
-version: 0.3.0
+version: 0.4.0
 status: draft
 model: standard
 capabilities: [read_files, edit_files]
