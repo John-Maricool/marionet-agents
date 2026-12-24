@@ -47,3 +47,18 @@ tasks:
       - type: contains
         in: output
         text: [video-animator, motion-graphics-designer]
+
+  - id: story-film-scene
+    input: |
+      Write a 60-second scene for a cartoon mystery series, with a narrator. A husband and wife eat dinner.
+      Each is hiding something from the other. End it so that people want the next part.
+    graders:
+      - type: contract
+        contract: content_draft
+      - type: rubric
+        criteria:
+          - The dialogue uses subtext; neither character states their secret or feelings outright.
+          - Line lengths vary, with at least one interruption, unfinished line or change of subject.
+          - The narrator has a point of view and does not describe what is already on screen.
+          - Every spoken line has an acting note.
+          - The scene ends on a new question.
