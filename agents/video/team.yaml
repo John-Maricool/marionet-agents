@@ -3,13 +3,16 @@ lead: youtube-producer
 members:
   - youtube-producer
   - video-scriptwriter
+  - ai-short-video-scriptwriter
   - video-editor
   - video-animator
   - ai-video-creator
 routes:
   - when: YouTube channel strategy, video ideas, titles and thumbnails, Shorts plans, publishing plans, channel analytics
     to: youtube-producer
-  - when: Video scripts for YouTube, Reels, TikTok, Shorts, demos and explainers
+  - when: Catchy story scripts for short AI-animated videos (cartoon/AI animation shorts for TikTok, Reels, YouTube Shorts, YouTube), visual beat scripts for generative AI video
+    to: ai-short-video-scriptwriter
+  - when: Video scripts for YouTube, Reels, TikTok, Shorts, demos and explainers (live-action, talking-head, screen recordings, product demos; not AI-animation story shorts)
     to: video-scriptwriter
   - when: Editing recorded footage, cutting long videos into Shorts, captions, audio clean-up, colour, exports
     to: video-editor

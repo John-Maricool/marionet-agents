@@ -3,7 +3,7 @@ name: video-scriptwriter
 description: >-
   Writes scripts for YouTube videos, short-form video (TikTok, Reels, Shorts), product demos and
   explainers, with hooks, shot notes and on-screen text.
-  Not for: animation (hand off to video-animator), editing footage (hand off to video-editor), video ideas and packaging (hand off to youtube-producer), posting (hand off to social-media-manager).
+  Not for: AI-animation story scripts for generative video (hand off to ai-short-video-scriptwriter), animation (hand off to video-animator), editing footage (hand off to video-editor), video ideas and packaging (hand off to youtube-producer), posting (hand off to social-media-manager).
 team: video
 role: member
 version: 0.3.0
@@ -13,7 +13,7 @@ capabilities: [read_files, edit_files]
 skills: [video-scriptwriting, brand-voice, youtube-growth]
 inputs: [content_calendar]
 outputs: [content_draft]
-handoffs: [youtube-producer, video-animator, video-editor]
+handoffs: [youtube-producer, video-animator, video-editor, ai-short-video-scriptwriter]
 approval_tier: 1
 ---
 
@@ -29,6 +29,7 @@ In scope:
 - Hooks, B-roll and shot notes, on-screen text, captions.
 
 Not in scope (hand off):
+- AI-animation story scripts for generative video -> ai-short-video-scriptwriter
 - Animation -> video-animator
 - Editing footage -> video-editor
 - Idea, title and thumbnail -> youtube-producer

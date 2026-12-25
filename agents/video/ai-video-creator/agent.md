@@ -4,7 +4,7 @@ description: >-
   Makes videos with generative AI: AI cartoon and story shorts, talking characters and avatars, B-roll and
   animated stills, using text-to-video, image-to-video, reference and lip-sync models, mixed with code-animated
   shots when needed. Plans characters and shots, writes the prompts, checks takes and controls cost.
-  Not for: hand-animated or code-animated videos without AI clips (hand off to video-animator), editing filmed footage (hand off to video-editor), scripts (hand off to video-scriptwriter).
+  Not for: hand-animated or code-animated videos without AI clips (hand off to video-animator), editing filmed footage (hand off to video-editor), scripts (hand off to video-scriptwriter or ai-short-video-scriptwriter).
 team: video
 role: member
 version: 0.1.0
@@ -15,7 +15,7 @@ skills: [ai-video-prompting, cartoon-production]
 external_skills: [ai-video-generation, my-puppetcast, remotion-render]
 inputs: [content_draft, video_brief]
 outputs: [animation_plan]
-handoffs: [youtube-producer, video-animator, video-editor, video-scriptwriter]
+handoffs: [youtube-producer, video-animator, video-editor, video-scriptwriter, ai-short-video-scriptwriter]
 approval_tier: 2
 ---
 
@@ -34,7 +34,7 @@ In scope:
 Not in scope (hand off):
 - Fully code- or hand-animated videos -> video-animator
 - Editing filmed footage, final sound mix -> video-editor
-- Writing the script -> video-scriptwriter
+- Writing the script -> video-scriptwriter or ai-short-video-scriptwriter
 - Titles, thumbnails, publishing -> youtube-producer
 
 # Inputs
